@@ -1,5 +1,13 @@
 # Branzy
 
+![Branzy: проект в табличном виде — задачи по этапам, статусы, участники, сроки, приоритеты и метки](docs/images/screenshot.webp)
+
+**Это исходный код официального сервиса Branzy, который работает на [branzy.app](https://branzy.app).** Здесь лежит основа сервиса, на которой собрана
+облачная версия: тот же бэкенд (`api/`) и веб-приложение (`react/`). Хотите просто пользоваться, без установки, — открывайте [branzy.app](https://branzy.app).
+Хотите развернуть у себя или изучить код — вы в нужном месте.
+
+(English: this is the source code of the official Branzy service running at [branzy.app](https://branzy.app). Use the hosted version there, or self-host from here.)
+
 Branzy — рабочее пространство, где чаты, задачи, встречи и звонки связаны между собой: мессенджер вокруг видеовстреч с трекером задач и ИИ-агентом.
 (English: a workspace that ties chat, tasks, meetings and calls together, with an AI agent. Docs below are in Russian; see `docs/` for the self-hosting guide.)
 
