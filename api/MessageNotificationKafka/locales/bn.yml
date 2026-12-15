@@ -1,0 +1,181 @@
+bn:
+  common:
+    direct_messages: "ব্যক্তিগত বার্তা"
+    chat_fallback: "চ্যাট"
+    task_link_label: "কাজের লিংক"
+    chat_link_label: "চ্যাটের লিংক"
+  welcome_new_user:
+    mail:
+      title: "Branzy-তে স্বাগতম!"
+      preheader: "আপনার দলের চ্যাট, কাজ ও মিটিং এক জায়গায়।"
+      greeting: "হ্যালো %{name}!"
+      greeting_anonymous: "হ্যালো!"
+      intro_signup: "Branzy-তে নিবন্ধন করার জন্য ধন্যবাদ। আপনি আমাদের সঙ্গে আছেন বলে আমরা খুশি: আপনার দলের চ্যাট, কাজ ও মিটিং এখানে এক জায়গায় আছে।"
+      intro_scim: "আপনার কোম্পানির অ্যাডমিনিস্ট্রেটর আপনার জন্য একটি Branzy অ্যাকাউন্ট তৈরি করেছেন, যেখানে দলের চ্যাট, কাজ ও মিটিং এক জায়গায় আছে। শুরু করার জন্য সবকিছু প্রস্তুত।"
+      features_title: "কোথা থেকে শুরু করবেন"
+      feature_chat_title: "কাজের কথা বলুন"
+      feature_chat_text: "ব্যক্তিগত চ্যাট, গ্রুপ ও চ্যানেল। যেকোনো বার্তাকে কাজে পরিণত করা যায়।"
+      feature_tasks_title: "কাজের হিসাব রাখুন"
+      feature_tasks_text: "বোর্ড, সময়সীমা ও দায়িত্বপ্রাপ্তরা: বাড়তি কল ছাড়াই প্রকল্পের অবস্থা দেখা যায়।"
+      feature_meetings_title: "মিটিং পরিকল্পনা করুন"
+      feature_meetings_text: "ক্যালেন্ডার, রিমাইন্ডার ও কল, সরাসরি অ্যাপে।"
+      cta: "Branzy খুলুন"
+      help: "প্রশ্ন আছে? আমাদের লিখুন: %{support_email}।"
+      signature: "শুভেচ্ছান্তে, Branzy দল"
+      footer: "আপনি এই ইমেল পাচ্ছেন কারণ %{email}-এর জন্য একটি Branzy অ্যাকাউন্ট তৈরি হয়েছে।"
+  email_verification_code:
+    mail:
+      title: "%{code} — আপনার Branzy ইমেল নিশ্চিতকরণ কোড"
+      body: "<p>আপনার Branzy ইমেল নিশ্চিতকরণ কোড:</p> <p style=\"font-size:28px;letter-spacing:8px\"><strong>%{code}</strong></p> <p>অ্যাপে এই %{digits} সংখ্যা লিখুন। কোডটি ১০ মিনিট বৈধ থাকবে।</p> <p>আপনি এই কোড না চেয়ে থাকলে ইমেলটি উপেক্ষা করুন।</p>"
+  send_message_task:
+    mail:
+      title: "\"%{task_name}\"-এ বার্তা"
+      body: "%{sender_name} লিখেছেন: \"%{message}\"। %{link_label}: %{message_url}"
+  send_message_private:
+    mail:
+      title: "\"%{sender_name}\"-এর ব্যক্তিগত বার্তা"
+      body: "%{sender_name}: \"%{message}\"\n\nউত্তর দিতে লিংকে যান %{message_url}"
+  send_message_group:
+    mail:
+      title: "\"%{chat_title}\"-এ বার্তা"
+      body: "\"%{chat_title}\"-এ %{sender_name}: \"%{message}\"\n\nউত্তর দিতে লিংকে যান %{message_url}"
+  update_column:
+    mail:
+      title: "\"%{task_name}\"-এর অবস্থা বদলেছে"
+      body: "\"%{task_name}\" কাজের অবস্থা বদলে \"%{status}\" হয়েছে। কাজের লিংক: https://branzy.app/web_app/project/board/%{project_id}/task/%{task_id}"
+  update_column_status_to_success:
+    mail:
+      title: "\"%{task_name}\" কাজের কাজ শেষ হয়েছে"
+      body: "\"%{column_name}\" কলামে \"%{task_name}\" কাজের কাজ শেষ হয়েছে। এখন কাজটি এগিয়ে যেতে পারে। কাজের লিংক: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  update_column_status_to_default:
+    mail:
+      title: "\"%{task_name}\" কাজ আবার চলমান"
+      body: "\"%{task_name}\" কাজটি \"%{column_name}\" কলামে আবার চলমান করা হয়েছে। কাজের লিংক: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_subscriber:
+    mail:
+      title: "আপনাকে \"%{task_name}\" কাজে যোগ করা হয়েছে"
+      body: "%{user_initiator_name} আপনাকে \"%{task_name}\" কাজে যোগ করেছেন। কাজের লিংক: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  remove_subscriber:
+    mail:
+      title: "আপনাকে \"%{task_name}\" কাজ থেকে সরানো হয়েছে"
+      body: "%{user_initiator_name} আপনাকে \"%{task_name}\" কাজ থেকে সরিয়েছেন। কাজের লিংক: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_role:
+    mail:
+      title: "\"%{task_name}\"-এ আপনাকে ভূমিকা দেওয়া হয়েছে"
+      body: "%{user_initiator_name} আপনাকে %{task_name} কাজে \"%{role}\" ভূমিকা দিয়েছেন। কাজের লিংক: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  new_lead_task:
+    mail:
+      title: "\"%{project_name}\" প্রকল্পে নতুন অনুরোধ"
+      body: "একটি নতুন কাজ তৈরি হয়েছে: \"%{task_name}\"।\n\nকাজের লিংক: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  project_invite:
+    mail:
+      title: "%{inviter_name} আপনাকে “%{project_name}” প্রকল্পে আমন্ত্রণ জানিয়েছেন"
+      body: "<p>হ্যালো!</p>\n<p><b>%{inviter_name}</b> আপনাকে Branzy-তে <b>“%{project_name}”</b> প্রকল্পে আমন্ত্রণ জানিয়েছেন।</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">সাইন ইন করে আমন্ত্রণ গ্রহণ করুন</a></p>\n<p style=\"color:#888;font-size:12px;\">আপনি এই ইমেল আশা না করলে এটি উপেক্ষা করুন।</p>"
+  project_invite_new_user:
+    mail:
+      title: "%{inviter_name} আপনাকে Branzy-তে আমন্ত্রণ জানিয়েছেন"
+      body: "<p>হ্যালো!</p>\n<p><b>%{inviter_name}</b> আপনাকে Branzy-তে <b>“%{project_name}”</b> প্রকল্পে আমন্ত্রণ জানিয়েছেন।</p>\n<p>আমন্ত্রণ গ্রহণ করতে নিবন্ধন করুন:</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">নিবন্ধন করুন</a></p>\n<p style=\"color:#888;font-size:12px;\">আপনি এই ইমেল আশা না করলে এটি উপেক্ষা করুন।</p>"
+  push:
+    new_message: "নতুন বার্তা"
+    new_message_body: "%{sender_name}: নতুন বার্তা"
+    meeting: "মিটিং"
+  start_phrase:
+    started: "ইতিমধ্যে শুরু হয়েছে"
+    in_minutes_one: "%{n} মিনিট পরে"
+    in_minutes_other: "%{n} মিনিট পরে"
+    in_hours_one: "%{n} ঘণ্টা পরে"
+    in_hours_other: "%{n} ঘণ্টা পরে"
+    in_days_one: "%{n} দিন পরে"
+    in_days_other: "%{n} দিন পরে"
+  meeting_invite:
+    push:
+      canceled: "মিটিং বাতিল হয়েছে"
+      updated: "মিটিং বদলানো হয়েছে"
+      invited: "মিটিংয়ের আমন্ত্রণ"
+      started: "মিটিং শুরু হয়েছে"
+      starts: "%{title} · শুরু %{phrase}"
+    mail:
+      canceled_title: "মিটিং বাতিল হয়েছে: %{title}"
+      canceled_body: "<p><b>%{title}</b> মিটিং বাতিল করা হয়েছে।</p>"
+      updated_title: "মিটিং বদলানো হয়েছে: %{title}"
+      updated_body: "<p><b>%{title}</b> মিটিং বদলানো হয়েছে। শুরু: %{when}।</p>"
+      invited_title: "আমন্ত্রণ: %{title}"
+      invited_body: "<p>আপনাকে <b>%{title}</b> মিটিংয়ে আমন্ত্রণ জানানো হয়েছে। শুরু: %{when}।</p>"
+  meeting_reminder:
+    title_one: "%{n} মিনিট পরে: %{meeting_title}"
+    title_other: "%{n} মিনিট পরে: %{meeting_title}"
+    body_one: "মিটিং %{n} মিনিট পরে শুরু হবে"
+    body_other: "মিটিং %{n} মিনিট পরে শুরু হবে"
+  meeting_results:
+    ready: "ট্রান্সক্রিপ্ট প্রস্তুত"
+    ready_with_proposals_one: "ট্রান্সক্রিপ্ট প্রস্তুত · %{n}টি পরামর্শ আপনার সিদ্ধান্তের অপেক্ষায়"
+    ready_with_proposals_other: "ট্রান্সক্রিপ্ট প্রস্তুত · %{n}টি পরামর্শ আপনার সিদ্ধান্তের অপেক্ষায়"
+    mail:
+      subject: "সভার ফলাফল: %{title}"
+      untitled: "সভা"
+      summary: "সারসংক্ষেপ"
+      decisions: "সিদ্ধান্ত"
+      facts: "তথ্য"
+      tasks: "কাজ"
+      cta: "Branzy-তে খুলুন"
+      footer: "Branzy সভার রেকর্ডিং থেকে স্বয়ংক্রিয়ভাবে তৈরি করেছে।"
+      due: "%{date}-এর মধ্যে"
+  call_participant:
+    joined: "%{name} “%{title}”-এ যোগ দিয়েছেন"
+    joined_unknown: "একজন নতুন অংশগ্রহণকারী “%{title}”-এ যোগ দিয়েছেন"
+    guest: "অতিথি"
+    guest_named: "%{name} (অতিথি)"
+  task_deadline:
+    tomorrow_body: "কাজের সময়সীমা আগামীকাল"
+    today_body: "কাজের সময়সীমা আজ"
+    tomorrow_subtitle: "সময়সীমা আগামীকাল"
+    today_subtitle: "সময়সীমা আজ"
+    mail:
+      tomorrow_title: "আগামীকালের মধ্যে কাজ শেষ করুন"
+      today_title: "আজ সময়সীমা শেষ হচ্ছে এমন কাজ"
+      expired_title: "সময়সীমা পেরিয়ে যাওয়া কাজ"
+      default_title: "কাজের তালিকা"
+      kicker_overdue: "সময়সীমা পেরিয়েছে"
+      kicker_soon: "শিগগিরই সময়সীমা"
+      footer: "এটি Branzy-র স্বয়ংক্রিয় রিমাইন্ডার। প্রকল্পের সেটিংসে বিজ্ঞপ্তি বদলাতে পারবেন।"
+  change_action:
+    change_column: "%{column} কলামে সরানো হয়েছে"
+    add_subscriber: "%{user}-কে কাজে যোগ করা হয়েছে"
+    remove_subscriber: "%{user}-কে কাজ থেকে সরানো হয়েছে"
+    add_role: "%{user}-কে %{role} ভূমিকা দেওয়া হয়েছে"
+    work_completed: "\"%{column}\" কলামে কাজের কাজ শেষ হয়েছে"
+    work_resumed: "\"%{column}\" কলামে কাজের কাজ আবার শুরু হয়েছে"
+  task_notify:
+    subtitle: "অনুস্মারক"
+    at_time: "কাজের সময়সীমা এখনই"
+    in_5m: "কাজের সময়সীমা ৫ মিনিটের মধ্যে"
+    in_15m: "কাজের সময়সীমা ১৫ মিনিটের মধ্যে"
+    in_30m: "কাজের সময়সীমা ৩০ মিনিটের মধ্যে"
+    in_1h: "কাজের সময়সীমা ১ ঘণ্টার মধ্যে"
+    in_2h: "কাজের সময়সীমা ২ ঘণ্টার মধ্যে"
+    in_1d: "কাজের সময়সীমা আগামীকাল"
+    generic: "কাজের সময়সীমা শীঘ্রই"
+  approval:
+    subtitle: "অনুমোদন"
+    requestSubtitle: "অনুরোধ"
+    request_waiting: "একটি অনুরোধ আপনার অনুমোদনের অপেক্ষায়"
+    request_approved: "অনুরোধ অনুমোদিত"
+    request_rejected: "অনুরোধ প্রত্যাখ্যাত"
+    request_assigned: "অনুরোধ থেকে আপনাকে একটি কাজ দেওয়া হয়েছে"
+    request_task_created: "আপনার অনুরোধ থেকে কাজ তৈরি হয়েছে"
+    request_no_executors: "অনুরোধের কাজটি দায়িত্বপ্রাপ্ত ছাড়াই তৈরি হয়েছে"
+    request_form_broken: "একটি অনুরোধ পাঠানো যায়নি: এর সেটিংস দেখুন"
+    openRequest: "অনুরোধ খুলুন"
+    assignmentSubtitle: "অর্পিত কাজ"
+    assignment: "আপনাকে একটি কাজ দেওয়া হয়েছে"
+    assignment_returned: "অর্পিত কাজ ফেরত এসেছে"
+    assigned: "আপনার অনুমোদনের অপেক্ষায়"
+    reminder: "অনুমোদনের সময়সীমা শীঘ্রই শেষ হবে"
+    auto: "সময় শেষ: স্বয়ংক্রিয়ভাবে অনুমোদিত"
+    approved: "টাস্কটি অনুমোদিত হয়েছে"
+    rejected: "টাস্কটি অনুমোদিত হয়নি"
+    open: "টাস্ক খুলুন"
+  approval_mail:
+    mail:
+      title: "%{headline}: %{title_name}"
+      body: "<p><b>%{headline}</b></p>\n<p>%{task_name}</p>\n<p><a href=\"%{url}\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">%{button}</a></p>"

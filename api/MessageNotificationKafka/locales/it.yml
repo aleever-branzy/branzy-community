@@ -1,0 +1,181 @@
+it:
+  common:
+    direct_messages: "Messaggi privati"
+    chat_fallback: "Chat"
+    task_link_label: "Link all’attività"
+    chat_link_label: "Link alla chat"
+  welcome_new_user:
+    mail:
+      title: "Benvenuto in Branzy!"
+      preheader: "Chat, attività e riunioni del tuo team in un unico posto."
+      greeting: "Ciao %{name}!"
+      greeting_anonymous: "Ciao!"
+      intro_signup: "Grazie per esserti registrato su Branzy. Siamo felici di averti con noi: chat, attività e riunioni del tuo team sono riunite in un unico posto."
+      intro_scim: "L’amministratore della tua azienda ha creato per te un account Branzy, dove chat, attività e riunioni del team sono riunite in un unico posto. Tutto è pronto per iniziare."
+      features_title: "Da dove iniziare"
+      feature_chat_title: "Comunica in modo efficace"
+      feature_chat_text: "Chat private, gruppi e canali. Trasforma qualsiasi messaggio in un’attività."
+      feature_tasks_title: "Tieni traccia delle attività"
+      feature_tasks_text: "Bacheche, scadenze e responsabili: lo stato di un progetto è visibile senza chiamate in più."
+      feature_meetings_title: "Pianifica le riunioni"
+      feature_meetings_text: "Calendario, promemoria e chiamate, direttamente nell’app."
+      cta: "Apri Branzy"
+      help: "Hai domande? Scrivici a %{support_email}."
+      signature: "Cordiali saluti, il team di Branzy"
+      footer: "Ricevi questa e-mail perché è stato creato un account Branzy per %{email}."
+  email_verification_code:
+    mail:
+      title: "%{code} — il tuo codice di conferma e-mail di Branzy"
+      body: "<p>Il tuo codice di conferma e-mail di Branzy:</p> <p style=\"font-size:28px;letter-spacing:8px\"><strong>%{code}</strong></p> <p>Inserisci queste %{digits} cifre nell’app. Il codice è valido per 10 minuti.</p> <p>Se non hai richiesto questo codice, ignora semplicemente questa e-mail.</p>"
+  send_message_task:
+    mail:
+      title: "Messaggio in «%{task_name}»"
+      body: "%{sender_name} ha scritto: «%{message}». %{link_label}: %{message_url}"
+  send_message_private:
+    mail:
+      title: "Messaggio privato da «%{sender_name}»"
+      body: "%{sender_name}: «%{message}»\n\nPer rispondere, segui il link %{message_url}"
+  send_message_group:
+    mail:
+      title: "Messaggio in «%{chat_title}»"
+      body: "%{sender_name} in «%{chat_title}»: «%{message}»\n\nPer rispondere, segui il link %{message_url}"
+  update_column:
+    mail:
+      title: "Cambio di stato in «%{task_name}»"
+      body: "L’attività «%{task_name}» ha cambiato stato in «%{status}». Link all’attività: https://branzy.app/web_app/project/board/%{project_id}/task/%{task_id}"
+  update_column_status_to_success:
+    mail:
+      title: "Lavoro completato sull’attività «%{task_name}»"
+      body: "Il lavoro sull’attività «%{task_name}» nella colonna «%{column_name}» è completato. Ora l’attività può andare avanti. Link all’attività: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  update_column_status_to_default:
+    mail:
+      title: "Attività «%{task_name}» rimessa in lavorazione"
+      body: "L’attività «%{task_name}» è stata rimessa in lavorazione nella colonna «%{column_name}». Link all’attività: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_subscriber:
+    mail:
+      title: "Sei stato aggiunto all’attività «%{task_name}»"
+      body: "%{user_initiator_name} ti ha aggiunto all’attività «%{task_name}». Link all’attività: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  remove_subscriber:
+    mail:
+      title: "Sei stato rimosso dall’attività «%{task_name}»"
+      body: "%{user_initiator_name} ti ha rimosso dall’attività «%{task_name}». Link all’attività: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_role:
+    mail:
+      title: "Ti è stato assegnato un ruolo in «%{task_name}»"
+      body: "%{user_initiator_name} ti ha assegnato il ruolo «%{role}» nell’attività %{task_name}. Link all’attività: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  new_lead_task:
+    mail:
+      title: "Nuova richiesta nel progetto «%{project_name}»"
+      body: "È stata creata una nuova attività: «%{task_name}».\n\nLink all’attività: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  project_invite:
+    mail:
+      title: "%{inviter_name} ti invita al progetto «%{project_name}»"
+      body: "<p>Ciao!</p>\n<p><b>%{inviter_name}</b> ti invita al progetto <b>«%{project_name}»</b> su Branzy.</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">Accedi e accetta l’invito</a></p>\n<p style=\"color:#888;font-size:12px;\">Se non ti aspettavi questa e-mail, ignorala pure.</p>"
+  project_invite_new_user:
+    mail:
+      title: "%{inviter_name} ti invita su Branzy"
+      body: "<p>Ciao!</p>\n<p><b>%{inviter_name}</b> ti ha invitato al progetto <b>«%{project_name}»</b> su Branzy.</p>\n<p>Registrati per accettare l’invito:</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">Registrati</a></p>\n<p style=\"color:#888;font-size:12px;\">Se non ti aspettavi questa e-mail, ignorala pure.</p>"
+  push:
+    new_message: "Nuovo messaggio"
+    new_message_body: "%{sender_name}: nuovo messaggio"
+    meeting: "Riunione"
+  start_phrase:
+    started: "è già iniziata"
+    in_minutes_one: "tra %{n} minuto"
+    in_minutes_other: "tra %{n} minuti"
+    in_hours_one: "tra %{n} ora"
+    in_hours_other: "tra %{n} ore"
+    in_days_one: "tra %{n} giorno"
+    in_days_other: "tra %{n} giorni"
+  meeting_invite:
+    push:
+      canceled: "Riunione annullata"
+      updated: "Riunione modificata"
+      invited: "Invito a una riunione"
+      started: "La riunione è iniziata"
+      starts: "%{title} · inizio %{phrase}"
+    mail:
+      canceled_title: "Riunione annullata: %{title}"
+      canceled_body: "<p>La riunione <b>%{title}</b> è stata annullata.</p>"
+      updated_title: "Riunione modificata: %{title}"
+      updated_body: "<p>La riunione <b>%{title}</b> è stata modificata. Inizio: %{when}.</p>"
+      invited_title: "Invito: %{title}"
+      invited_body: "<p>Sei stato invitato alla riunione <b>%{title}</b>. Inizio: %{when}.</p>"
+  meeting_reminder:
+    title_one: "Tra %{n} minuto: %{meeting_title}"
+    title_other: "Tra %{n} minuti: %{meeting_title}"
+    body_one: "La riunione inizia tra %{n} minuto"
+    body_other: "La riunione inizia tra %{n} minuti"
+  meeting_results:
+    ready: "Trascrizione pronta"
+    ready_with_proposals_one: "Trascrizione pronta · %{n} suggerimento attende la tua decisione"
+    ready_with_proposals_other: "Trascrizione pronta · %{n} suggerimenti attendono la tua decisione"
+    mail:
+      subject: "Riepilogo della riunione: %{title}"
+      untitled: "Riunione"
+      summary: "Riepilogo"
+      decisions: "Decisioni"
+      facts: "Fatti"
+      tasks: "Attività"
+      cta: "Apri in Branzy"
+      footer: "Preparato automaticamente da Branzy dalla registrazione della riunione."
+      due: "entro il %{date}"
+  call_participant:
+    joined: "%{name} si è unito a «%{title}»"
+    joined_unknown: "Un nuovo partecipante si è unito a «%{title}»"
+    guest: "Ospite"
+    guest_named: "%{name} (ospite)"
+  task_deadline:
+    tomorrow_body: "La scadenza dell’attività è domani"
+    today_body: "La scadenza dell’attività è oggi"
+    tomorrow_subtitle: "Scadenza domani"
+    today_subtitle: "Scadenza oggi"
+    mail:
+      tomorrow_title: "Completa le attività entro domani"
+      today_title: "Attività in scadenza oggi"
+      expired_title: "Attività scadute"
+      default_title: "Elenco delle attività"
+      kicker_overdue: "Scaduta"
+      kicker_soon: "Scadenza vicina"
+      footer: "Questo è un promemoria automatico di Branzy. Puoi regolare le notifiche nelle impostazioni del progetto."
+  change_action:
+    change_column: "Spostata nella colonna %{column}"
+    add_subscriber: "%{user} aggiunto all’attività"
+    remove_subscriber: "%{user} rimosso dall’attività"
+    add_role: "A %{user} è stato assegnato il ruolo %{role}"
+    work_completed: "Lavoro completato sull’attività nella colonna «%{column}»"
+    work_resumed: "Lavoro ripreso sull’attività nella colonna «%{column}»"
+  task_notify:
+    subtitle: "Promemoria"
+    at_time: "L'attività scade adesso"
+    in_5m: "L'attività scade tra 5 minuti"
+    in_15m: "L'attività scade tra 15 minuti"
+    in_30m: "L'attività scade tra 30 minuti"
+    in_1h: "L'attività scade tra 1 ora"
+    in_2h: "L'attività scade tra 2 ore"
+    in_1d: "L'attività scade domani"
+    generic: "L'attività scade a breve"
+  approval:
+    subtitle: "Approvazione"
+    requestSubtitle: "Richiesta"
+    request_waiting: "Una richiesta attende la tua approvazione"
+    request_approved: "Richiesta approvata"
+    request_rejected: "Richiesta respinta"
+    request_assigned: "Ti è stata assegnata un’attività da una richiesta"
+    request_task_created: "Dalla tua richiesta è stata creata un’attività"
+    request_no_executors: "Attività da richiesta creata senza assegnatari"
+    request_form_broken: "Impossibile inviare una richiesta: controlla le sue impostazioni"
+    openRequest: "Apri richiesta"
+    assignmentSubtitle: "Incarico"
+    assignment: "Ti è stata affidata un’attività"
+    assignment_returned: "L’incarico è stato restituito"
+    assigned: "In attesa della tua approvazione"
+    reminder: "La scadenza dell’approvazione è vicina"
+    auto: "Tempo scaduto: approvato per default"
+    approved: "L’attività è stata approvata"
+    rejected: "L’attività non è stata approvata"
+    open: "Apri attività"
+  approval_mail:
+    mail:
+      title: "%{headline}: %{title_name}"
+      body: "<p><b>%{headline}</b></p>\n<p>%{task_name}</p>\n<p><a href=\"%{url}\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">%{button}</a></p>"

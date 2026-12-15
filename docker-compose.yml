@@ -1,0 +1,287 @@
+# Branzy целиком одной командой:  ./start.sh   (или: ./setup.sh && docker compose up -d --build)
+#
+# Ядро (всегда):   postgres, redis, kafka, migrate (создаёт таблицы), api, воркеры, scheduler, mcp, web (nginx)
+# Профили (по желанию, см. COMPOSE_PROFILES в .env):
+#   search — OpenSearch + эмбеддинги: семантический поиск по задачам, сообщениям и знаниям (нужно ~6 ГБ ОЗУ)
+#   calls  — LiveKit: видеозвонки
+#
+# Секреты берутся из .env (создаётся ./setup.sh). Описание каждой переменной: docs/SECRETS.md.
+
+x-app-env: &app-env
+  APP_MODE: production
+  PUBLIC_HOST: ${PUBLIC_HOST:-http://localhost:8080}
+  CORS_ALLOWED_ORIGINS: ${PUBLIC_HOST:-http://localhost:8080}
+  BRANZY_DATA_ROOT: /data
+  FLASK_BIND_HOST: 0.0.0.0
+  BASE_FLASK_APP_SECRET: ${BASE_FLASK_APP_SECRET:?run ./setup.sh}
+  SCHEDULER_SECRET_KEY: ${SCHEDULER_SECRET_KEY:?run ./setup.sh}
+  FLASK_APP_SECRET: ${FLASK_APP_SECRET:-}
+  INTEGRATIONS_ENC_KEY: ${INTEGRATIONS_ENC_KEY:?run ./setup.sh}
+  RATE_LIMIT_KEY_SECRET: ${RATE_LIMIT_KEY_SECRET:-}
+  SQLALCHEMY_DATABASE_URI: postgresql://${POSTGRES_USER:-branzy}:${POSTGRES_PASSWORD:?run ./setup.sh}@postgres:5432/${POSTGRES_DB:-branzy_base}
+  KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+  KAFKA_BOOTSTRAP: kafka:9092
+  SOCKETIO_REDIS_URL: redis://redis:6379/0
+  RATE_LIMIT_REDIS_URL: redis://redis:6379/1
+  PRESENCE_REDIS_URL: redis://redis:6379/3
+  BRANZY_API_URL: http://api:8000
+  KNOWLEDGE_SEARCH_SERVICE_URL: http://opensearch-query:5078
+  SENTANCE_TRANSFORMER_HOST: http://embeddings:5021
+  OPENSEARCH_HOST: opensearch
+  OPENSEARCH_PORT: "9200"
+  OPENSEARCH_ADMIN_PASSWORD: ${OPENSEARCH_ADMIN_PASSWORD:-}
+  # --- интеграции (всё необязательно; пусто = функция выключена) ---
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  OPENAI_PROXY_URL: ${OPENAI_PROXY_URL:-}
+  OPENAI_PROXY_KEY: ${OPENAI_PROXY_KEY:-}
+  SONIOX_API_KEY: ${SONIOX_API_KEY:-}
+  GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+  GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+  MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
+  MICROSOFT_CLIENT_SECRET: ${MICROSOFT_CLIENT_SECRET:-}
+  APPLE_CLIENT_ID: ${APPLE_CLIENT_ID:-app.branzy.mobile}
+  INFO_MAIL_HOST: ${INFO_MAIL_HOST:-}
+  INFO_MAIL_PORT: ${INFO_MAIL_PORT:-587}
+  INFO_MAIL_SENDER: ${INFO_MAIL_SENDER:-info@localhost}
+  INFO_MAIL_SENDER_NAME: ${INFO_MAIL_SENDER_NAME:-Branzy}
+  INFO_MAIL_PASSWORD: ${INFO_MAIL_PASSWORD:-}
+  PADDLE_API_KEY: ${PADDLE_API_KEY:-}
+  PADDLE_CLIENT_TOKEN: ${PADDLE_CLIENT_TOKEN:-}
+  PADDLE_NOTIFICATION_KEY: ${PADDLE_NOTIFICATION_KEY:-}
+  LIVEKIT_URL: ${LIVEKIT_URL:-}
+  LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
+  LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
+  FIREBASE_CREDENTIALS_PATH: ${FIREBASE_CREDENTIALS_PATH:-}
+  APNS_KEY_ID: ${APNS_KEY_ID:-}
+  APNS_TEAM_ID: ${APNS_TEAM_ID:-}
+  APNS_BUNDLE_ID: ${APNS_BUNDLE_ID:-}
+  APNS_AUTH_KEY_PATH: ${APNS_AUTH_KEY_PATH:-}
+  TRIAL_GRANDFATHER_UNTIL: ${TRIAL_GRANDFATHER_UNTIL:-}
+
+x-python: &python
+  build:
+    context: .
+    dockerfile: docker/Dockerfile.api
+  image: branzy-api:local
+  restart: unless-stopped
+  environment: *app-env
+  volumes:
+    - branzy_static:/data/static_files
+    - branzy_secure:/data/secure_files
+    - branzy_generated:/data/generated_images
+    - ./secrets:/run/secrets-host:ro   # ключи Firebase/APNs, если нужны push (папка в .gitignore)
+  depends_on:
+    migrate: { condition: service_completed_successfully }
+    kafka: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-branzy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run ./setup.sh}
+      POSTGRES_DB: ${POSTGRES_DB:-branzy_base}
+    volumes: [ "pgdata:/var/lib/postgresql/data" ]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]   # порт наружу не публикуется
+    volumes: [ "redisdata:/data" ]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+
+  kafka:
+    image: apache/kafka:3.8.0   # KRaft, один узел; порт наружу не публикуется
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_HEAP_OPTS: -Xms512m -Xmx768m
+    volumes: [ "kafkadata:/var/lib/kafka/data" ]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
+
+  # Разово создаёт таблицы (db.create_all) и завершается. Повторный запуск безопасен.
+  migrate:
+    <<: *python
+    restart: "no"
+    working_dir: /app/api/BaseFlaskApp
+    command: ["python", "create_all.py"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    <<: *python
+    working_dir: /app/api/BaseFlaskApp
+    command: ["python", "run.py"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://localhost:8000/ || exit 1"]
+      interval: 15s
+      retries: 10
+      start_period: 30s
+
+  scheduler:
+    <<: *python
+    working_dir: /app/api/SchedulerFlaskApp
+    command: ["python", "run.py"]
+
+  notifier:
+    <<: *python
+    working_dir: /app/api/MessageNotificationKafka
+    command: ["python", "app_notifier.py"]
+
+  changes-analytics:
+    <<: *python
+    working_dir: /app/api/ChangeAnalytics
+    command: ["python", "app.py"]
+
+  widgets-updater:
+    <<: *python
+    working_dir: /app/api/WidgetsUpdaterKafka
+    command: ["python", "app.py"]
+
+  importer:
+    <<: *python
+    working_dir: /app/api/ImporterKafka
+    command: ["python", "app.py"]
+
+  voice-agent:
+    <<: *python
+    working_dir: /app/api/VoiceAgentKafka
+    command: ["python", "app.py"]
+
+  mcp:
+    <<: *python
+    working_dir: /app/api/MCPServer
+    environment:
+      <<: *app-env
+      MCP_BIND_HOST: 0.0.0.0
+      MCP_PORT: "8100"
+      MCP_PUBLIC_URL: ${PUBLIC_HOST:-http://localhost:8080}/mcp
+      MCP_OAUTH_ISSUER: ${PUBLIC_HOST:-http://localhost:8080}
+    command: ["python", "app.py"]
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+      args:
+        VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    volumes:
+      - branzy_static:/data/static_files:ro
+    depends_on: [ api ]
+
+  # ---------------- профиль search ----------------
+  opensearch:
+    profiles: [ search ]
+    image: opensearchproject/opensearch:2.17.1
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      bootstrap.memory_lock: "true"
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD: ${OPENSEARCH_ADMIN_PASSWORD:?run ./setup.sh}
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+      nofile: { soft: 65536, hard: 65536 }
+    volumes: [ "osdata:/usr/share/opensearch/data" ]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sk -u admin:$${OPENSEARCH_INITIAL_ADMIN_PASSWORD} https://localhost:9200/_cluster/health | grep -qE 'green|yellow'"]
+      interval: 15s
+      retries: 20
+      start_period: 40s
+
+  embeddings:
+    profiles: [ search ]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.embeddings
+    restart: unless-stopped
+    environment:
+      FLASK_APP_SECRET: ${FLASK_APP_SECRET:-}
+    volumes: [ "hf_cache:/models" ]
+
+  opensearch-init:
+    <<: *python
+    profiles: [ search ]
+    restart: "no"
+    working_dir: /app/api/OpensearchService
+    command: ["python", "create_all_indices.py"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      opensearch: { condition: service_healthy }
+
+  opensearch-query:
+    <<: *python
+    profiles: [ search ]
+    working_dir: /app/api/OpensearchService
+    environment:
+      <<: *app-env
+      KNOWLEDGE_SEARCH_HOST: 0.0.0.0
+    command: ["gunicorn", "--workers", "2", "--timeout", "120", "--bind", "0.0.0.0:5078", "knowledge_query:app"]
+    depends_on:
+      opensearch-init: { condition: service_completed_successfully }
+
+  opensearch-updater:
+    <<: *python
+    profiles: [ search ]
+    working_dir: /app/api/OpensearchService
+    command: ["python", "-u", "knowledge_updater.py"]
+    depends_on:
+      opensearch-init: { condition: service_completed_successfully }
+
+  # ---------------- профиль calls ----------------
+  livekit:
+    profiles: [ calls ]
+    image: livekit/livekit-server:v1.8
+    restart: unless-stopped
+    environment:
+      LIVEKIT_CONFIG: |
+        port: 7880
+        rtc:
+          tcp_port: 7881
+          port_range_start: 50000
+          port_range_end: 50100
+          use_external_ip: ${LIVEKIT_USE_EXTERNAL_IP:-false}
+        keys:
+          ${LIVEKIT_API_KEY:?run ./setup.sh}: ${LIVEKIT_API_SECRET:?run ./setup.sh}
+    ports:
+      - "7881:7881"
+      - "50000-50100:50000-50100/udp"
+
+volumes:
+  pgdata:
+  redisdata:
+  kafkadata:
+  osdata:
+  hf_cache:
+  branzy_static:
+  branzy_secure:
+  branzy_generated:

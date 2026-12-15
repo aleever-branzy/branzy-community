@@ -1,0 +1,9 @@
+# Сервис эмбеддингов для семантического поиска (профиль search). Модель ~2.2 ГБ скачивается при первом запуске в том hf-cache.
+FROM python:3.10-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 TOKENIZERS_PARALLELISM=false HF_HOME=/models
+RUN pip install --index-url https://download.pytorch.org/whl/cpu torch \
+ && pip install "sentence-transformers>=2.7,<4" "Flask==2.3.3" "gunicorn>=22,<24"
+WORKDIR /app
+COPY api/SentanceTransformer/app.py /app/app.py
+EXPOSE 5021
+CMD ["gunicorn", "--workers", "1", "--timeout", "300", "--bind", "0.0.0.0:5021", "app:app"]

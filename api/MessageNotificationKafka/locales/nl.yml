@@ -1,0 +1,181 @@
+nl:
+  common:
+    direct_messages: "Privéberichten"
+    chat_fallback: "Chat"
+    task_link_label: "Link naar de taak"
+    chat_link_label: "Link naar de chat"
+  welcome_new_user:
+    mail:
+      title: "Welkom bij Branzy!"
+      preheader: "De chats, taken en vergaderingen van je team op één plek."
+      greeting: "Hallo %{name}!"
+      greeting_anonymous: "Hallo!"
+      intro_signup: "Bedankt voor je registratie bij Branzy. Fijn dat je erbij bent: de chats, taken en vergaderingen van je team staan hier op één plek."
+      intro_scim: "De beheerder van je bedrijf heeft een Branzy-account voor je aangemaakt, waar de chats, taken en vergaderingen van het team op één plek staan. Alles staat klaar om te beginnen."
+      features_title: "Waar te beginnen"
+      feature_chat_title: "Communiceer zakelijk"
+      feature_chat_text: "Privéchats, groepen en kanalen. Maak van elk bericht een taak."
+      feature_tasks_title: "Houd taken bij"
+      feature_tasks_text: "Borden, deadlines en uitvoerders: de stand van een project zie je zonder extra gesprekken."
+      feature_meetings_title: "Plan vergaderingen"
+      feature_meetings_text: "Agenda, herinneringen en gesprekken, direct in de app."
+      cta: "Branzy openen"
+      help: "Vragen? Schrijf ons via %{support_email}."
+      signature: "Met vriendelijke groet, het Branzy-team"
+      footer: "Je ontvangt deze e-mail omdat er een Branzy-account is aangemaakt voor %{email}."
+  email_verification_code:
+    mail:
+      title: "%{code} — je bevestigingscode voor je Branzy-e-mailadres"
+      body: "<p>Je bevestigingscode voor je e-mailadres bij Branzy:</p> <p style=\"font-size:28px;letter-spacing:8px\"><strong>%{code}</strong></p> <p>Voer deze %{digits} cijfers in de app in. De code is 10 minuten geldig.</p> <p>Heb je deze code niet aangevraagd, negeer deze e-mail dan gewoon.</p>"
+  send_message_task:
+    mail:
+      title: "Bericht in «%{task_name}»"
+      body: "%{sender_name} schreef: «%{message}». %{link_label}: %{message_url}"
+  send_message_private:
+    mail:
+      title: "Privébericht van «%{sender_name}»"
+      body: "%{sender_name}: «%{message}»\n\nOm te antwoorden, volg je de link %{message_url}"
+  send_message_group:
+    mail:
+      title: "Bericht in «%{chat_title}»"
+      body: "%{sender_name} in «%{chat_title}»: «%{message}»\n\nOm te antwoorden, volg je de link %{message_url}"
+  update_column:
+    mail:
+      title: "Statuswijziging in «%{task_name}»"
+      body: "De taak «%{task_name}» heeft nu de status «%{status}». Link naar de taak: https://branzy.app/web_app/project/board/%{project_id}/task/%{task_id}"
+  update_column_status_to_success:
+    mail:
+      title: "Werk aan taak «%{task_name}» afgerond"
+      body: "Het werk aan taak «%{task_name}» in kolom «%{column_name}» is afgerond. De taak kan nu verder. Link naar de taak: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  update_column_status_to_default:
+    mail:
+      title: "Taak «%{task_name}» weer in behandeling"
+      body: "Taak «%{task_name}» is weer in behandeling genomen in kolom «%{column_name}». Link naar de taak: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_subscriber:
+    mail:
+      title: "Je bent toegevoegd aan taak «%{task_name}»"
+      body: "%{user_initiator_name} heeft je toegevoegd aan taak «%{task_name}». Link naar de taak: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  remove_subscriber:
+    mail:
+      title: "Je bent verwijderd uit taak «%{task_name}»"
+      body: "%{user_initiator_name} heeft je verwijderd uit taak «%{task_name}». Link naar de taak: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_role:
+    mail:
+      title: "Je hebt een rol gekregen in «%{task_name}»"
+      body: "%{user_initiator_name} heeft je de rol «%{role}» toegewezen in taak %{task_name}. Link naar de taak: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  new_lead_task:
+    mail:
+      title: "Nieuw verzoek in project «%{project_name}»"
+      body: "Er is een nieuwe taak gemaakt: «%{task_name}».\n\nLink naar de taak: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  project_invite:
+    mail:
+      title: "%{inviter_name} nodigt je uit voor het project «%{project_name}»"
+      body: "<p>Hallo!</p>\n<p><b>%{inviter_name}</b> nodigt je uit voor het project <b>«%{project_name}»</b> in Branzy.</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">Inloggen en de uitnodiging accepteren</a></p>\n<p style=\"color:#888;font-size:12px;\">Verwachtte je deze e-mail niet, negeer hem dan gewoon.</p>"
+  project_invite_new_user:
+    mail:
+      title: "%{inviter_name} nodigt je uit voor Branzy"
+      body: "<p>Hallo!</p>\n<p><b>%{inviter_name}</b> heeft je uitgenodigd voor het project <b>«%{project_name}»</b> in Branzy.</p>\n<p>Registreer je om de uitnodiging te accepteren:</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">Registreren</a></p>\n<p style=\"color:#888;font-size:12px;\">Verwachtte je deze e-mail niet, negeer hem dan gewoon.</p>"
+  push:
+    new_message: "Nieuw bericht"
+    new_message_body: "%{sender_name}: nieuw bericht"
+    meeting: "Vergadering"
+  start_phrase:
+    started: "is al begonnen"
+    in_minutes_one: "over %{n} minuut"
+    in_minutes_other: "over %{n} minuten"
+    in_hours_one: "over %{n} uur"
+    in_hours_other: "over %{n} uur"
+    in_days_one: "over %{n} dag"
+    in_days_other: "over %{n} dagen"
+  meeting_invite:
+    push:
+      canceled: "Vergadering geannuleerd"
+      updated: "Vergadering gewijzigd"
+      invited: "Uitnodiging voor een vergadering"
+      started: "De vergadering is begonnen"
+      starts: "%{title} · begint %{phrase}"
+    mail:
+      canceled_title: "Vergadering geannuleerd: %{title}"
+      canceled_body: "<p>De vergadering <b>%{title}</b> is geannuleerd.</p>"
+      updated_title: "Vergadering gewijzigd: %{title}"
+      updated_body: "<p>De vergadering <b>%{title}</b> is gewijzigd. Begin: %{when}.</p>"
+      invited_title: "Uitnodiging: %{title}"
+      invited_body: "<p>Je bent uitgenodigd voor de vergadering <b>%{title}</b>. Begin: %{when}.</p>"
+  meeting_reminder:
+    title_one: "Over %{n} minuut: %{meeting_title}"
+    title_other: "Over %{n} minuten: %{meeting_title}"
+    body_one: "De vergadering begint over %{n} minuut"
+    body_other: "De vergadering begint over %{n} minuten"
+  meeting_results:
+    ready: "Transcriptie klaar"
+    ready_with_proposals_one: "Transcriptie klaar · %{n} suggestie wacht op je beslissing"
+    ready_with_proposals_other: "Transcriptie klaar · %{n} suggesties wachten op je beslissing"
+    mail:
+      subject: "Samenvatting van de vergadering: %{title}"
+      untitled: "Vergadering"
+      summary: "Samenvatting"
+      decisions: "Besluiten"
+      facts: "Feiten"
+      tasks: "Taken"
+      cta: "Openen in Branzy"
+      footer: "Automatisch opgesteld door Branzy op basis van de opname van de vergadering."
+      due: "uiterlijk %{date}"
+  call_participant:
+    joined: "%{name} neemt deel aan «%{title}»"
+    joined_unknown: "Een nieuwe deelnemer neemt deel aan «%{title}»"
+    guest: "Gast"
+    guest_named: "%{name} (gast)"
+  task_deadline:
+    tomorrow_body: "De deadline van de taak is morgen"
+    today_body: "De deadline van de taak is vandaag"
+    tomorrow_subtitle: "Deadline morgen"
+    today_subtitle: "Deadline vandaag"
+    mail:
+      tomorrow_title: "Rond je taken af vóór morgen"
+      today_title: "Taken met deadline vandaag"
+      expired_title: "Verlopen taken"
+      default_title: "Takenlijst"
+      kicker_overdue: "Verlopen"
+      kicker_soon: "Deadline nadert"
+      footer: "Dit is een automatische herinnering van Branzy. Meldingen stel je in via de projectinstellingen."
+  change_action:
+    change_column: "Verplaatst naar kolom %{column}"
+    add_subscriber: "%{user} toegevoegd aan de taak"
+    remove_subscriber: "%{user} verwijderd uit de taak"
+    add_role: "%{user} heeft de rol %{role} gekregen"
+    work_completed: "Werk aan de taak in kolom «%{column}» afgerond"
+    work_resumed: "Werk aan de taak in kolom «%{column}» hervat"
+  task_notify:
+    subtitle: "Herinnering"
+    at_time: "De taak is nu aan de beurt"
+    in_5m: "De taak verloopt over 5 minuten"
+    in_15m: "De taak verloopt over 15 minuten"
+    in_30m: "De taak verloopt over 30 minuten"
+    in_1h: "De taak verloopt over 1 uur"
+    in_2h: "De taak verloopt over 2 uur"
+    in_1d: "De taak verloopt morgen"
+    generic: "De taak verloopt binnenkort"
+  approval:
+    subtitle: "Goedkeuring"
+    requestSubtitle: "Aanvraag"
+    request_waiting: "Een aanvraag wacht op je goedkeuring"
+    request_approved: "Aanvraag goedgekeurd"
+    request_rejected: "Aanvraag afgewezen"
+    request_assigned: "Je hebt een taak uit een aanvraag gekregen"
+    request_task_created: "Er is een taak gemaakt van je aanvraag"
+    request_no_executors: "Taak uit een aanvraag gemaakt zonder uitvoerders"
+    request_form_broken: "Een aanvraag kon niet worden verzonden: controleer de instellingen"
+    openRequest: "Aanvraag openen"
+    assignmentSubtitle: "Opdracht"
+    assignment: "Je hebt een taak toegewezen gekregen"
+    assignment_returned: "De opdracht is teruggestuurd"
+    assigned: "Wacht op je goedkeuring"
+    reminder: "De termijn voor goedkeuring loopt bijna af"
+    auto: "Termijn verstreken: standaard goedgekeurd"
+    approved: "De taak is goedgekeurd"
+    rejected: "De taak is niet goedgekeurd"
+    open: "Taak openen"
+  approval_mail:
+    mail:
+      title: "%{headline}: %{title_name}"
+      body: "<p><b>%{headline}</b></p>\n<p>%{task_name}</p>\n<p><a href=\"%{url}\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">%{button}</a></p>"

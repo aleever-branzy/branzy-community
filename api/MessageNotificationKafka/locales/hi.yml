@@ -1,0 +1,181 @@
+hi:
+  common:
+    direct_messages: "निजी संदेश"
+    chat_fallback: "चैट"
+    task_link_label: "कार्य का लिंक"
+    chat_link_label: "चैट का लिंक"
+  welcome_new_user:
+    mail:
+      title: "Branzy में आपका स्वागत है!"
+      preheader: "आपकी टीम की चैट, कार्य और मीटिंग एक ही जगह।"
+      greeting: "नमस्ते %{name}!"
+      greeting_anonymous: "नमस्ते!"
+      intro_signup: "Branzy पर रजिस्टर करने के लिए धन्यवाद। हमें खुशी है कि आप हमारे साथ हैं: आपकी टीम की चैट, कार्य और मीटिंग यहाँ एक ही जगह मिलती हैं।"
+      intro_scim: "आपकी कंपनी के एडमिनिस्ट्रेटर ने आपके लिए Branzy खाता बनाया है, जहाँ टीम की चैट, कार्य और मीटिंग एक ही जगह हैं। काम शुरू करने के लिए सब कुछ तैयार है।"
+      features_title: "कहाँ से शुरू करें"
+      feature_chat_title: "काम की बात करें"
+      feature_chat_text: "निजी चैट, ग्रुप और चैनल। किसी भी संदेश को कार्य बना सकते हैं।"
+      feature_tasks_title: "कार्यों पर नज़र रखें"
+      feature_tasks_text: "बोर्ड, समय-सीमाएँ और ज़िम्मेदार लोग: प्रोजेक्ट की स्थिति बिना अतिरिक्त कॉल के दिखती है।"
+      feature_meetings_title: "मीटिंग की योजना बनाएँ"
+      feature_meetings_text: "कैलेंडर, रिमाइंडर और कॉल, सीधे ऐप में।"
+      cta: "Branzy खोलें"
+      help: "कोई सवाल है? हमें लिखें: %{support_email}।"
+      signature: "सादर, Branzy टीम"
+      footer: "आपको यह ईमेल इसलिए मिला है क्योंकि %{email} के लिए Branzy खाता बनाया गया है।"
+  email_verification_code:
+    mail:
+      title: "%{code} — आपका Branzy ईमेल पुष्टि कोड"
+      body: "<p>आपका Branzy ईमेल पुष्टि कोड:</p> <p style=\"font-size:28px;letter-spacing:8px\"><strong>%{code}</strong></p> <p>ये %{digits} अंक ऐप में दर्ज करें। कोड 10 मिनट तक मान्य है।</p> <p>अगर आपने यह कोड नहीं माँगा था, तो इस ईमेल को अनदेखा कर दें।</p>"
+  send_message_task:
+    mail:
+      title: "\"%{task_name}\" में संदेश"
+      body: "%{sender_name} ने लिखा: \"%{message}\"। %{link_label}: %{message_url}"
+  send_message_private:
+    mail:
+      title: "\"%{sender_name}\" का निजी संदेश"
+      body: "%{sender_name}: \"%{message}\"\n\nजवाब देने के लिए लिंक खोलें %{message_url}"
+  send_message_group:
+    mail:
+      title: "\"%{chat_title}\" में संदेश"
+      body: "\"%{chat_title}\" में %{sender_name}: \"%{message}\"\n\nजवाब देने के लिए लिंक खोलें %{message_url}"
+  update_column:
+    mail:
+      title: "\"%{task_name}\" की स्थिति बदली"
+      body: "कार्य \"%{task_name}\" की स्थिति \"%{status}\" हो गई है। कार्य का लिंक: https://branzy.app/web_app/project/board/%{project_id}/task/%{task_id}"
+  update_column_status_to_success:
+    mail:
+      title: "कार्य \"%{task_name}\" पर काम पूरा हुआ"
+      body: "कॉलम \"%{column_name}\" में कार्य \"%{task_name}\" पर काम पूरा हो गया है। अब कार्य आगे बढ़ सकता है। कार्य का लिंक: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  update_column_status_to_default:
+    mail:
+      title: "कार्य \"%{task_name}\" फिर से काम में लौटा"
+      body: "कार्य \"%{task_name}\" को कॉलम \"%{column_name}\" में फिर से काम में लिया गया है। कार्य का लिंक: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_subscriber:
+    mail:
+      title: "आपको कार्य \"%{task_name}\" में जोड़ा गया"
+      body: "%{user_initiator_name} ने आपको कार्य \"%{task_name}\" में जोड़ा। कार्य का लिंक: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  remove_subscriber:
+    mail:
+      title: "आपको कार्य \"%{task_name}\" से हटाया गया"
+      body: "%{user_initiator_name} ने आपको कार्य \"%{task_name}\" से हटाया। कार्य का लिंक: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_role:
+    mail:
+      title: "\"%{task_name}\" में आपको भूमिका दी गई"
+      body: "%{user_initiator_name} ने आपको कार्य %{task_name} में भूमिका \"%{role}\" दी। कार्य का लिंक: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  new_lead_task:
+    mail:
+      title: "प्रोजेक्ट \"%{project_name}\" में नया अनुरोध"
+      body: "नया कार्य बनाया गया: \"%{task_name}\"।\n\nकार्य का लिंक: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  project_invite:
+    mail:
+      title: "%{inviter_name} आपको प्रोजेक्ट “%{project_name}” में आमंत्रित करते हैं"
+      body: "<p>नमस्ते!</p>\n<p><b>%{inviter_name}</b> आपको Branzy में प्रोजेक्ट <b>“%{project_name}”</b> में आमंत्रित करते हैं।</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">साइन इन करें और आमंत्रण स्वीकार करें</a></p>\n<p style=\"color:#888;font-size:12px;\">अगर आपको इस ईमेल की उम्मीद नहीं थी, तो इसे अनदेखा कर दें।</p>"
+  project_invite_new_user:
+    mail:
+      title: "%{inviter_name} आपको Branzy में आमंत्रित करते हैं"
+      body: "<p>नमस्ते!</p>\n<p><b>%{inviter_name}</b> ने आपको Branzy में प्रोजेक्ट <b>“%{project_name}”</b> में आमंत्रित किया है।</p>\n<p>आमंत्रण स्वीकार करने के लिए रजिस्टर करें:</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">रजिस्टर करें</a></p>\n<p style=\"color:#888;font-size:12px;\">अगर आपको इस ईमेल की उम्मीद नहीं थी, तो इसे अनदेखा कर दें।</p>"
+  push:
+    new_message: "नया संदेश"
+    new_message_body: "%{sender_name}: नया संदेश"
+    meeting: "मीटिंग"
+  start_phrase:
+    started: "पहले ही शुरू हो चुकी है"
+    in_minutes_one: "%{n} मिनट में"
+    in_minutes_other: "%{n} मिनट में"
+    in_hours_one: "%{n} घंटे में"
+    in_hours_other: "%{n} घंटे में"
+    in_days_one: "%{n} दिन में"
+    in_days_other: "%{n} दिन में"
+  meeting_invite:
+    push:
+      canceled: "मीटिंग रद्द हुई"
+      updated: "मीटिंग बदली गई"
+      invited: "मीटिंग का आमंत्रण"
+      started: "मीटिंग शुरू हो गई"
+      starts: "%{title} · शुरुआत %{phrase}"
+    mail:
+      canceled_title: "मीटिंग रद्द हुई: %{title}"
+      canceled_body: "<p>मीटिंग <b>%{title}</b> रद्द कर दी गई है।</p>"
+      updated_title: "मीटिंग बदली गई: %{title}"
+      updated_body: "<p>मीटिंग <b>%{title}</b> बदली गई है। शुरुआत: %{when}।</p>"
+      invited_title: "आमंत्रण: %{title}"
+      invited_body: "<p>आपको मीटिंग <b>%{title}</b> में आमंत्रित किया गया है। शुरुआत: %{when}।</p>"
+  meeting_reminder:
+    title_one: "%{n} मिनट में: %{meeting_title}"
+    title_other: "%{n} मिनट में: %{meeting_title}"
+    body_one: "मीटिंग %{n} मिनट में शुरू होगी"
+    body_other: "मीटिंग %{n} मिनट में शुरू होगी"
+  meeting_results:
+    ready: "ट्रांसक्रिप्ट तैयार है"
+    ready_with_proposals_one: "ट्रांसक्रिप्ट तैयार है · %{n} सुझाव आपके निर्णय की प्रतीक्षा में है"
+    ready_with_proposals_other: "ट्रांसक्रिप्ट तैयार है · %{n} सुझाव आपके निर्णय की प्रतीक्षा में हैं"
+    mail:
+      subject: "बैठक के निष्कर्ष: %{title}"
+      untitled: "बैठक"
+      summary: "सारांश"
+      decisions: "निर्णय"
+      facts: "तथ्य"
+      tasks: "कार्य"
+      cta: "Branzy में खोलें"
+      footer: "Branzy ने बैठक की रिकॉर्डिंग से अपने-आप तैयार किया।"
+      due: "%{date} तक"
+  call_participant:
+    joined: "%{name} “%{title}” में शामिल हुए"
+    joined_unknown: "एक नया प्रतिभागी “%{title}” में शामिल हुआ"
+    guest: "अतिथि"
+    guest_named: "%{name} (अतिथि)"
+  task_deadline:
+    tomorrow_body: "कार्य की समय-सीमा कल है"
+    today_body: "कार्य की समय-सीमा आज है"
+    tomorrow_subtitle: "समय-सीमा कल"
+    today_subtitle: "समय-सीमा आज"
+    mail:
+      tomorrow_title: "कल तक अपने कार्य पूरे करें"
+      today_title: "आज समय-सीमा वाले कार्य"
+      expired_title: "समय-सीमा पार कर चुके कार्य"
+      default_title: "कार्यों की सूची"
+      kicker_overdue: "समय-सीमा पार"
+      kicker_soon: "जल्द समय-सीमा"
+      footer: "यह Branzy का स्वचालित रिमाइंडर है। सूचनाएँ प्रोजेक्ट की सेटिंग्स में बदली जा सकती हैं।"
+  change_action:
+    change_column: "कॉलम %{column} में ले जाया गया"
+    add_subscriber: "%{user} को कार्य में जोड़ा गया"
+    remove_subscriber: "%{user} को कार्य से हटाया गया"
+    add_role: "%{user} को भूमिका %{role} दी गई"
+    work_completed: "कॉलम \"%{column}\" में कार्य पर काम पूरा हुआ"
+    work_resumed: "कॉलम \"%{column}\" में कार्य पर काम फिर शुरू हुआ"
+  task_notify:
+    subtitle: "अनुस्मारक"
+    at_time: "कार्य की समय-सीमा अभी है"
+    in_5m: "कार्य की समय-सीमा 5 मिनट में है"
+    in_15m: "कार्य की समय-सीमा 15 मिनट में है"
+    in_30m: "कार्य की समय-सीमा 30 मिनट में है"
+    in_1h: "कार्य की समय-सीमा 1 घंटे में है"
+    in_2h: "कार्य की समय-सीमा 2 घंटे में है"
+    in_1d: "कार्य की समय-सीमा कल है"
+    generic: "कार्य की समय-सीमा जल्द है"
+  approval:
+    subtitle: "अनुमोदन"
+    requestSubtitle: "अनुरोध"
+    request_waiting: "एक अनुरोध आपकी मंज़ूरी का इंतज़ार कर रहा है"
+    request_approved: "अनुरोध मंज़ूर हुआ"
+    request_rejected: "अनुरोध अस्वीकार हुआ"
+    request_assigned: "आपको अनुरोध से एक कार्य मिला है"
+    request_task_created: "आपके अनुरोध से कार्य बनाया गया"
+    request_no_executors: "अनुरोध का कार्य बिना ज़िम्मेदार के बना"
+    request_form_broken: "अनुरोध भेजा नहीं जा सका: उसकी सेटिंग जाँचें"
+    openRequest: "अनुरोध खोलें"
+    assignmentSubtitle: "सौंपा गया कार्य"
+    assignment: "आपको एक कार्य सौंपा गया है"
+    assignment_returned: "सौंपा गया कार्य लौटाया गया"
+    assigned: "आपके अनुमोदन की प्रतीक्षा है"
+    reminder: "अनुमोदन की समय-सीमा निकट है"
+    auto: "समय समाप्त: डिफ़ॉल्ट रूप से अनुमोदित"
+    approved: "कार्य अनुमोदित हो गया"
+    rejected: "कार्य अनुमोदित नहीं हुआ"
+    open: "कार्य खोलें"
+  approval_mail:
+    mail:
+      title: "%{headline}: %{title_name}"
+      body: "<p><b>%{headline}</b></p>\n<p>%{task_name}</p>\n<p><a href=\"%{url}\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">%{button}</a></p>"

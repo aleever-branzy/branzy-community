@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/web_app/dev-sw.js?dev-sw', { scope: '/web_app/', type: 'module' })

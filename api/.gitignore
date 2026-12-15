@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+
+# Env
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+
+# Virtual envs
+venv/
+.venv/
+
+# Specific secrets
+MessageNotificationKafka/secrets/firebase-adminsdk.json

@@ -1,0 +1,185 @@
+en:
+  common:
+    direct_messages: "Direct messages"
+    chat_fallback: "Chat"
+    task_link_label: "Task link"
+    chat_link_label: "Chat link"
+  welcome_new_user:
+    mail:
+      title: "Welcome to Branzy!"
+      preheader: "Your team's chats, tasks and meetings in one place."
+      greeting: "Hi %{name}!"
+      greeting_anonymous: "Hello!"
+      intro_signup: "Thanks for signing up for Branzy. We're glad to have you: your team's chats, tasks and meetings all live in one place."
+      intro_scim: "Your company's administrator has created a Branzy account for you, where your team's chats, tasks and meetings live in one place. Everything is ready for you to get started."
+      features_title: "Where to start"
+      feature_chat_title: "Talk business"
+      feature_chat_text: "Direct chats, groups and channels. Turn any message into a task."
+      feature_tasks_title: "Keep track of tasks"
+      feature_tasks_text: "Boards, deadlines and assignees: see where a project stands without extra calls."
+      feature_meetings_title: "Plan meetings"
+      feature_meetings_text: "A calendar, reminders and calls, right in the app."
+      cta: "Open Branzy"
+      help: "Questions? Write to us at %{support_email}."
+      signature: "Best regards, the Branzy team"
+      footer: "You are receiving this email because a Branzy account was created for %{email}."
+  email_verification_code:
+    mail:
+      title: "%{code} — your Branzy email confirmation code"
+      body: "<p>Your Branzy email confirmation code:</p> <p style=\"font-size:28px;letter-spacing:8px\"><strong>%{code}</strong></p> <p>Enter these %{digits} digits in the app. The code is valid for 10 minutes.</p> <p>If you didn't request this code, just ignore this email.</p>"
+  send_message_task:
+    mail:
+      title: "Message in \"%{task_name}\""
+      body: "%{sender_name} wrote: \"%{message}\". %{link_label}: %{message_url}"
+  send_message_private:
+    mail:
+      title: "Private message from \"%{sender_name}\""
+      body: "%{sender_name}: \"%{message}\"\n\nTo reply, follow the link %{message_url}"
+  send_message_group:
+    mail:
+      title: "Message in \"%{chat_title}\""
+      body: "%{sender_name} in \"%{chat_title}\": \"%{message}\"\n\nTo reply, follow the link %{message_url}"
+  update_column:
+    mail:
+      title: "Status changed in \"%{task_name}\""
+      body: "Task \"%{task_name}\" changed status to \"%{status}\". Task link: https://branzy.app/web_app/project/board/%{project_id}/task/%{task_id}"
+  update_column_status_to_success:
+    mail:
+      title: "Work completed on task \"%{task_name}\""
+      body: "Work on task \"%{task_name}\" in column \"%{column_name}\" is complete. The task is now ready to move forward. Task link: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  update_column_status_to_default:
+    mail:
+      title: "Task \"%{task_name}\" returned to work"
+      body: "Task \"%{task_name}\" was returned to work in column \"%{column_name}\". Task link: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_subscriber:
+    mail:
+      title: "You were added to task \"%{task_name}\""
+      body: "%{user_initiator_name} added you to task \"%{task_name}\". Task link: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  remove_subscriber:
+    mail:
+      title: "You were removed from task \"%{task_name}\""
+      body: "%{user_initiator_name} removed you from task \"%{task_name}\". Task link: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_role:
+    mail:
+      title: "You were assigned a role in \"%{task_name}\""
+      body: "%{user_initiator_name} assigned you the role \"%{role}\" in task %{task_name}. Task link: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  new_lead_task:
+    mail:
+      title: "New request in project \"%{project_name}\""
+      body: "A new task was created: \"%{task_name}\".\n\nTask link: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  company_invite:
+    mail:
+      title: "%{inviter_name} invites you to %{company_name}"
+      body: "<p>%{inviter_name} invites you to join the company <b>%{company_name}</b> on Branzy.</p><p><a href=\"https://branzy.app/web_app/people\">Sign in or register to review the invitation</a>.</p>"
+  project_invite:
+    mail:
+      title: "%{inviter_name} invites you to the project “%{project_name}”"
+      body: "<p>Hi!</p>\n<p><b>%{inviter_name}</b> invites you to the project <b>“%{project_name}”</b> on Branzy.</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">Sign in and accept the invite</a></p>\n<p style=\"color:#888;font-size:12px;\">If you weren't expecting this email, just ignore it.</p>"
+  project_invite_new_user:
+    mail:
+      title: "%{inviter_name} invites you to Branzy"
+      body: "<p>Hi!</p>\n<p><b>%{inviter_name}</b> invited you to the project <b>“%{project_name}”</b> on Branzy.</p>\n<p>Sign up to accept the invite:</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">Sign up</a></p>\n<p style=\"color:#888;font-size:12px;\">If you weren't expecting this email, just ignore it.</p>"
+  push:
+    new_message: "New message"
+    new_message_body: "%{sender_name}: new message"
+    meeting: "Meeting"
+  start_phrase:
+    started: "already started"
+    in_minutes_one: "in %{n} minute"
+    in_minutes_other: "in %{n} minutes"
+    in_hours_one: "in %{n} hour"
+    in_hours_other: "in %{n} hours"
+    in_days_one: "in %{n} day"
+    in_days_other: "in %{n} days"
+  meeting_invite:
+    push:
+      canceled: "Meeting canceled"
+      updated: "Meeting updated"
+      invited: "Meeting invitation"
+      started: "Meeting started"
+      starts: "%{title} · starts %{phrase}"
+    mail:
+      canceled_title: "Meeting canceled: %{title}"
+      canceled_body: "<p>The meeting <b>%{title}</b> was canceled.</p>"
+      updated_title: "Meeting updated: %{title}"
+      updated_body: "<p>The meeting <b>%{title}</b> was updated. Starts: %{when}.</p>"
+      invited_title: "Invitation: %{title}"
+      invited_body: "<p>You are invited to the meeting <b>%{title}</b>. Starts: %{when}.</p>"
+  meeting_reminder:
+    title_one: "In %{n} minute: %{meeting_title}"
+    title_other: "In %{n} minutes: %{meeting_title}"
+    body_one: "The meeting starts in %{n} minute"
+    body_other: "The meeting starts in %{n} minutes"
+  meeting_results:
+    ready: "Transcript ready"
+    ready_with_proposals_one: "Transcript ready · %{n} suggestion awaits your decision"
+    ready_with_proposals_other: "Transcript ready · %{n} suggestions await your decision"
+    mail:
+      subject: "Meeting summary: %{title}"
+      untitled: "Meeting"
+      summary: "Summary"
+      decisions: "Decisions"
+      facts: "Facts"
+      tasks: "Tasks"
+      cta: "Open in Branzy"
+      footer: "Prepared automatically by Branzy from the meeting recording."
+      due: "due %{date}"
+  call_participant:
+    joined: "%{name} joined “%{title}”"
+    joined_unknown: "A new participant joined “%{title}”"
+    guest: "Guest"
+    guest_named: "%{name} (guest)"
+  task_deadline:
+    tomorrow_body: "The task is due tomorrow"
+    today_body: "The task is due today"
+    tomorrow_subtitle: "Due tomorrow"
+    today_subtitle: "Due today"
+    mail:
+      tomorrow_title: "Finish your tasks by tomorrow"
+      today_title: "Tasks due today"
+      expired_title: "Overdue tasks"
+      default_title: "Task list"
+      kicker_overdue: "Overdue"
+      kicker_soon: "Deadline soon"
+      footer: "This is an automatic Branzy reminder. You can adjust notifications in the project settings."
+  change_action:
+    change_column: "Moved to column %{column}"
+    add_subscriber: "%{user} added to the task"
+    remove_subscriber: "%{user} removed from the task"
+    add_role: "%{user} was assigned the role %{role}"
+    work_completed: "Work on the task in column \"%{column}\" completed"
+    work_resumed: "Work on the task in column \"%{column}\" resumed"
+  task_notify:
+    subtitle: "Reminder"
+    at_time: "The task is due now"
+    in_5m: "The task is due in 5 minutes"
+    in_15m: "The task is due in 15 minutes"
+    in_30m: "The task is due in 30 minutes"
+    in_1h: "The task is due in 1 hour"
+    in_2h: "The task is due in 2 hours"
+    in_1d: "The task is due tomorrow"
+    generic: "The task is due soon"
+  approval:
+    subtitle: "Approval"
+    requestSubtitle: "Request"
+    request_waiting: "A request is waiting for your approval"
+    request_approved: "Request approved"
+    request_rejected: "Request rejected"
+    request_assigned: "A task from a request is assigned to you"
+    request_task_created: "A task was created from your request"
+    request_no_executors: "A request task was created without assignees"
+    request_form_broken: "A request could not be sent: check its settings"
+    openRequest: "Open request"
+    assignmentSubtitle: "Assignment"
+    assignment: "You have been assigned a task"
+    assignment_returned: "The assignment was returned"
+    assigned: "Waiting for your approval"
+    reminder: "Your approval is due soon"
+    auto: "Time is up: approved by default"
+    approved: "The task has been approved"
+    rejected: "The task was not approved"
+    open: "Open task"
+  approval_mail:
+    mail:
+      title: "%{headline}: %{title_name}"
+      body: "<p><b>%{headline}</b></p>\n<p>%{task_name}</p>\n<p><a href=\"%{url}\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">%{button}</a></p>"

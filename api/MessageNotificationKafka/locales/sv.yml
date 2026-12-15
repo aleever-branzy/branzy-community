@@ -1,0 +1,181 @@
+sv:
+  common:
+    direct_messages: "Privata meddelanden"
+    chat_fallback: "Chatt"
+    task_link_label: "Länk till uppgiften"
+    chat_link_label: "Länk till chatten"
+  welcome_new_user:
+    mail:
+      title: "Välkommen till Branzy!"
+      preheader: "Ditt teams chattar, uppgifter och möten på ett ställe."
+      greeting: "Hej %{name}!"
+      greeting_anonymous: "Hej!"
+      intro_signup: "Tack för att du registrerade dig hos Branzy. Vi är glada att ha dig med oss: ditt teams chattar, uppgifter och möten finns samlade på ett ställe."
+      intro_scim: "Din företagsadministratör har skapat ett Branzy-konto åt dig, där teamets chattar, uppgifter och möten finns samlade på ett ställe. Allt är redo för att du ska komma igång."
+      features_title: "Så kommer du igång"
+      feature_chat_title: "Kommunicera effektivt"
+      feature_chat_text: "Privata chattar, grupper och kanaler. Gör vilket meddelande som helst till en uppgift."
+      feature_tasks_title: "Håll koll på uppgifterna"
+      feature_tasks_text: "Tavlor, deadlines och ansvariga: du ser läget i ett projekt utan extra samtal."
+      feature_meetings_title: "Planera möten"
+      feature_meetings_text: "Kalender, påminnelser och samtal – direkt i appen."
+      cta: "Öppna Branzy"
+      help: "Har du frågor? Skriv till oss på %{support_email}."
+      signature: "Vänliga hälsningar, Branzy-teamet"
+      footer: "Du får det här e-postmeddelandet eftersom ett Branzy-konto har skapats för %{email}."
+  email_verification_code:
+    mail:
+      title: "%{code} – din bekräftelsekod för Branzy-e-posten"
+      body: "<p>Din bekräftelsekod för e-postadressen hos Branzy:</p> <p style=\"font-size:28px;letter-spacing:8px\"><strong>%{code}</strong></p> <p>Ange dessa %{digits} siffror i appen. Koden gäller i 10 minuter.</p> <p>Om du inte har begärt den här koden kan du bara ignorera meddelandet.</p>"
+  send_message_task:
+    mail:
+      title: "Meddelande i ”%{task_name}”"
+      body: "%{sender_name} skrev: ”%{message}”. %{link_label}: %{message_url}"
+  send_message_private:
+    mail:
+      title: "Privat meddelande från ”%{sender_name}”"
+      body: "%{sender_name}: ”%{message}”\n\nFölj länken %{message_url} för att svara"
+  send_message_group:
+    mail:
+      title: "Meddelande i ”%{chat_title}”"
+      body: "%{sender_name} i ”%{chat_title}”: ”%{message}”\n\nFölj länken %{message_url} för att svara"
+  update_column:
+    mail:
+      title: "Statusändring i ”%{task_name}”"
+      body: "Uppgiften ”%{task_name}” har fått statusen ”%{status}”. Länk till uppgiften: https://branzy.app/web_app/project/board/%{project_id}/task/%{task_id}"
+  update_column_status_to_success:
+    mail:
+      title: "Arbetet med uppgiften ”%{task_name}” är klart"
+      body: "Arbetet med uppgiften ”%{task_name}” i kolumnen ”%{column_name}” är klart. Uppgiften kan nu gå vidare. Länk till uppgiften: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  update_column_status_to_default:
+    mail:
+      title: "Uppgiften ”%{task_name}” är tillbaka i arbete"
+      body: "Uppgiften ”%{task_name}” har tagits tillbaka i arbete i kolumnen ”%{column_name}”. Länk till uppgiften: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_subscriber:
+    mail:
+      title: "Du har lagts till i uppgiften ”%{task_name}”"
+      body: "%{user_initiator_name} lade till dig i uppgiften ”%{task_name}”. Länk till uppgiften: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  remove_subscriber:
+    mail:
+      title: "Du har tagits bort från uppgiften ”%{task_name}”"
+      body: "%{user_initiator_name} tog bort dig från uppgiften ”%{task_name}”. Länk till uppgiften: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_role:
+    mail:
+      title: "Du har fått en roll i ”%{task_name}”"
+      body: "%{user_initiator_name} gav dig rollen ”%{role}” i uppgiften %{task_name}. Länk till uppgiften: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  new_lead_task:
+    mail:
+      title: "Ny förfrågan i projektet ”%{project_name}”"
+      body: "En ny uppgift har skapats: ”%{task_name}”.\n\nLänk till uppgiften: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  project_invite:
+    mail:
+      title: "%{inviter_name} bjuder in dig till projektet ”%{project_name}”"
+      body: "<p>Hej!</p>\n<p><b>%{inviter_name}</b> bjuder in dig till projektet <b>”%{project_name}”</b> i Branzy.</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">Logga in och acceptera inbjudan</a></p>\n<p style=\"color:#888;font-size:12px;\">Om du inte väntade dig det här e-postmeddelandet kan du bara ignorera det.</p>"
+  project_invite_new_user:
+    mail:
+      title: "%{inviter_name} bjuder in dig till Branzy"
+      body: "<p>Hej!</p>\n<p><b>%{inviter_name}</b> har bjudit in dig till projektet <b>”%{project_name}”</b> i Branzy.</p>\n<p>Registrera dig för att acceptera inbjudan:</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">Registrera dig</a></p>\n<p style=\"color:#888;font-size:12px;\">Om du inte väntade dig det här e-postmeddelandet kan du bara ignorera det.</p>"
+  push:
+    new_message: "Nytt meddelande"
+    new_message_body: "%{sender_name}: nytt meddelande"
+    meeting: "Möte"
+  start_phrase:
+    started: "har redan börjat"
+    in_minutes_one: "om %{n} minut"
+    in_minutes_other: "om %{n} minuter"
+    in_hours_one: "om %{n} timme"
+    in_hours_other: "om %{n} timmar"
+    in_days_one: "om %{n} dag"
+    in_days_other: "om %{n} dagar"
+  meeting_invite:
+    push:
+      canceled: "Mötet är inställt"
+      updated: "Mötet har ändrats"
+      invited: "Inbjudan till ett möte"
+      started: "Mötet har börjat"
+      starts: "%{title} · start %{phrase}"
+    mail:
+      canceled_title: "Mötet är inställt: %{title}"
+      canceled_body: "<p>Mötet <b>%{title}</b> har ställts in.</p>"
+      updated_title: "Mötet har ändrats: %{title}"
+      updated_body: "<p>Mötet <b>%{title}</b> har ändrats. Start: %{when}.</p>"
+      invited_title: "Inbjudan: %{title}"
+      invited_body: "<p>Du har blivit inbjuden till mötet <b>%{title}</b>. Start: %{when}.</p>"
+  meeting_reminder:
+    title_one: "Om %{n} minut: %{meeting_title}"
+    title_other: "Om %{n} minuter: %{meeting_title}"
+    body_one: "Mötet börjar om %{n} minut"
+    body_other: "Mötet börjar om %{n} minuter"
+  meeting_results:
+    ready: "Transkriptionen är klar"
+    ready_with_proposals_one: "Transkriptionen är klar · %{n} förslag väntar på ditt beslut"
+    ready_with_proposals_other: "Transkriptionen är klar · %{n} förslag väntar på ditt beslut"
+    mail:
+      subject: "Mötessammanfattning: %{title}"
+      untitled: "Möte"
+      summary: "Sammanfattning"
+      decisions: "Beslut"
+      facts: "Fakta"
+      tasks: "Uppgifter"
+      cta: "Öppna i Branzy"
+      footer: "Skapad automatiskt av Branzy utifrån mötesinspelningen."
+      due: "senast %{date}"
+  call_participant:
+    joined: "%{name} har gått med i ”%{title}”"
+    joined_unknown: "En ny deltagare har gått med i ”%{title}”"
+    guest: "Gäst"
+    guest_named: "%{name} (gäst)"
+  task_deadline:
+    tomorrow_body: "Uppgiftens deadline är i morgon"
+    today_body: "Uppgiftens deadline är idag"
+    tomorrow_subtitle: "Deadline i morgon"
+    today_subtitle: "Deadline idag"
+    mail:
+      tomorrow_title: "Hinn klart med uppgifterna till i morgon"
+      today_title: "Uppgifter med deadline idag"
+      expired_title: "Försenade uppgifter"
+      default_title: "Uppgiftslista"
+      kicker_overdue: "Försenad"
+      kicker_soon: "Deadline närmar sig"
+      footer: "Det här är en automatisk påminnelse från Branzy. Du kan justera aviseringarna i projektinställningarna."
+  change_action:
+    change_column: "Flyttad till kolumnen %{column}"
+    add_subscriber: "%{user} lades till i uppgiften"
+    remove_subscriber: "%{user} togs bort från uppgiften"
+    add_role: "%{user} fick rollen %{role}"
+    work_completed: "Arbetet med uppgiften i kolumnen ”%{column}” är klart"
+    work_resumed: "Arbetet med uppgiften i kolumnen ”%{column}” har återupptagits"
+  task_notify:
+    subtitle: "Påminnelse"
+    at_time: "Uppgiften ska vara klar nu"
+    in_5m: "Uppgiften ska vara klar om 5 minuter"
+    in_15m: "Uppgiften ska vara klar om 15 minuter"
+    in_30m: "Uppgiften ska vara klar om 30 minuter"
+    in_1h: "Uppgiften ska vara klar om 1 timme"
+    in_2h: "Uppgiften ska vara klar om 2 timmar"
+    in_1d: "Uppgiften ska vara klar i morgon"
+    generic: "Uppgiften ska snart vara klar"
+  approval:
+    subtitle: "Godkännande"
+    requestSubtitle: "Förfrågan"
+    request_waiting: "En förfrågan väntar på ditt godkännande"
+    request_approved: "Förfrågan godkänd"
+    request_rejected: "Förfrågan avslagen"
+    request_assigned: "Du har fått en uppgift från en förfrågan"
+    request_task_created: "En uppgift har skapats av din förfrågan"
+    request_no_executors: "Uppgift från en förfrågan skapad utan ansvariga"
+    request_form_broken: "En förfrågan kunde inte skickas: kontrollera dess inställningar"
+    openRequest: "Öppna förfrågan"
+    assignmentSubtitle: "Uppdrag"
+    assignment: "Du har fått en uppgift"
+    assignment_returned: "Uppdraget har returnerats"
+    assigned: "Väntar på ditt godkännande"
+    reminder: "Tidsfristen för godkännande går snart ut"
+    auto: "Tiden är ute: godkänt som standard"
+    approved: "Uppgiften har godkänts"
+    rejected: "Uppgiften godkändes inte"
+    open: "Öppna uppgiften"
+  approval_mail:
+    mail:
+      title: "%{headline}: %{title_name}"
+      body: "<p><b>%{headline}</b></p>\n<p>%{task_name}</p>\n<p><a href=\"%{url}\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">%{button}</a></p>"

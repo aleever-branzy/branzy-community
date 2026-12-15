@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <title>Branzy — project management with AI agents</title>
+
+    <meta charset="utf-8" />
+
+    <meta
+      name="description"
+      content="Project management with AI agents: tasks and deadlines on a board, table, calendar and Gantt chart. Works with Claude Code and Codex."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Branzy — project management with AI agents"
+    />
+    <meta
+      property="og:description"
+      content="Project management with AI agents: tasks and deadlines on a board, table, calendar and Gantt chart. Works with Claude Code and Codex."
+    />
+    <meta
+      property="og:image"
+      content="https://branzy.app/images/branzy_logo.png"
+    />
+    <meta property="og:url" content="https://branzy.app/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Branzy" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Branzy — project management with AI agents"
+    />
+    <meta
+      name="twitter:description"
+      content="Project management with AI agents: tasks and deadlines on a board, table, calendar and Gantt chart. Works with Claude Code and Codex."
+    />
+    <meta
+      name="twitter:image"
+      content="https://branzy.app/images/branzy_logo.png"
+    />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+
+    <!-- Android  -->
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- iOS -->
+    <meta name="apple-mobile-web-app-title" content="Branzy" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+
+    <!-- MS -->
+    <meta name="msapplication-TileColor" content="#000000" />
+    <meta name="msapplication-TileImage" content="/web_app/icons/144.png" />
+
+    <link rel="icon" href="/web_app/favicon.ico" />
+    <link rel="canonical" href="https://branzy.app/" />
+
+    <!-- iOS icons -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/web_app/icons/57.png" />
+    <link rel="apple-touch-icon" sizes="60x60" href="/web_app/icons/60.png" />
+    <link rel="apple-touch-icon" sizes="72x72" href="/web_app/icons/72.png" />
+    <link rel="apple-touch-icon" sizes="76x76" href="/web_app/icons/76.png" />
+    <link rel="apple-touch-icon" sizes="114x114" href="/web_app/icons/114.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/web_app/icons/120.png" />
+    <link rel="apple-touch-icon" sizes="144x144" href="/web_app/icons/144.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/web_app/icons/152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/web_app/icons/180.png" />
+
+    <!-- Android icons -->
+    <link rel="icon" type="image/png" sizes="16x16" href="/web_app/icons/16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/web_app/icons/32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/web_app/icons/96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/web_app/icons/192.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Play:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- reCAPTCHA V2 -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <!-- Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- Google API -->
+    <script async defer src="https://apis.google.com/js/api.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Branzy",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://branzy.app/",
+        "image": "https://branzy.app/static_files/branzy_logo_icon_black.png",
+        "description": "Project management with AI agents: tasks and deadlines on a board, table, calendar and Gantt chart. Works with Claude Code and Codex.",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": "0",
+          "url": "https://branzy.app/"
+        },
+        "isAccessibleForFree": true,
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Branzy",
+          "url": "https://branzy.app/"
+        }
+      }
+    </script>
+
+    <!-- Отображение ошибок при загрузке -->
+    <script>
+      (function () {
+        var revealed = false;
+
+        function revealMore() {
+          if (revealed) return;
+
+          var boot = document.getElementById("boot");
+          if (!boot) return; // React уже смонтировался и заменил root
+          if (boot.getAttribute("data-seo") === "1") return;
+
+          revealed = true;
+
+          boot.innerHTML =
+            '<div style="font-size:18px;margin-bottom:8px;">Загружаем…</div>' +
+            '<div style="opacity:.7">Если долго не открывается — обновите страницу</div>' +
+            '<div style="margin-top:16px;">' +
+            '<button id="reloadBtn" style="padding:10px 14px; cursor:pointer; background:#333; color:#fff; border:none; border-radius:4px;">Обновить</button>' +
+            "</div>";
+
+          var btn = document.getElementById("reloadBtn");
+          if (btn)
+            btn.addEventListener("click", function () {
+              location.reload();
+            });
+        }
+
+        function showError(msg) {
+          var boot = document.getElementById("boot");
+          if (!boot) return;
+          if (boot.getAttribute("data-seo") === "1") return;
+
+          revealed = true;
+
+          boot.innerHTML =
+            '<h1 style="margin:0 0 8px;">Не удалось загрузить приложение</h1>' +
+            "<p>" +
+            (msg || "Unknown error") +
+            "</p>" +
+            '<button style="margin-top: 10px;padding:10px 14px; cursor:pointer; color:#fff; border:1px solid #555; border-radius:4px;" onclick="location.reload()">' +
+            "Обновить" +
+            "</button>";
+        }
+
+        // Через 2 секунды показываем расширенный экран, если ещё актуально
+        setTimeout(revealMore, 2000);
+
+        // Если упал JS — показываем ошибку
+        window.addEventListener("error", function (e) {
+          showError(e && e.message ? e.message : "Unknown error");
+        });
+      })();
+    </script>
+
+    <!--
+      Yandex.Metrika is deliberately loaded only after an explicit analytics
+      consent. Do not move this code back to an unconditional script tag:
+      loading tag.js or the noscript beacon is itself a tracking request.
+    -->
+    <script type="text/javascript">
+      (function () {
+        var CONSENT_KEY = "branzy.cookie_consent.v2";
+        var COUNTER_ID = 107151819;
+
+        window.__branzyLoadYandexMetrika = function () {
+          if (window.__branzyYandexMetrikaLoaded) return;
+          window.__branzyYandexMetrikaLoaded = true;
+          window.YANDEX_METRIKA_COUNTER_ID = COUNTER_ID;
+
+          window.ym = window.ym || function () {
+            (window.ym.a = window.ym.a || []).push(arguments);
+          };
+          window.ym.l = Date.now();
+
+          var script = document.createElement("script");
+          script.async = true;
+          script.src = "https://mc.yandex.ru/metrika/tag.js?id=" + COUNTER_ID;
+          document.head.appendChild(script);
+
+          window.ym(COUNTER_ID, "init", {
+            ssr: true,
+            webvisor: true,
+            clickmap: true,
+            ecommerce: "dataLayer",
+            referrer: document.referrer,
+            url: location.href,
+            accurateTrackBounce: true,
+            trackLinks: true,
+          });
+        };
+
+        try {
+          if (localStorage.getItem(CONSENT_KEY) === "analytics") {
+            window.__branzyLoadYandexMetrika();
+          }
+        } catch (error) {
+          // Tracking stays disabled when consent storage is unavailable.
+        }
+
+        window.addEventListener("branzy:cookie-consent", function (event) {
+          if (event.detail && event.detail.analytics === true) {
+            window.__branzyLoadYandexMetrika();
+          }
+        });
+      })();
+    </script>
+
+    <!--
+      Meta Pixel (ID 1090383900254424). Грузится, если пользователь не
+      отказался от аналитики. Событие CompleteRegistration шлёт trackMetaRegistration() из
+      UsefullFunctions.jsx и молча ничего не делает, пока пикселя нет.
+    -->
+    <script type="text/javascript">
+      (function () {
+        var CONSENT_KEY = "branzy.cookie_consent.v2";
+        var PIXEL_ID = "1090383900254424";
+
+        window.__branzyLoadMetaPixel = function () {
+          if (window.__branzyMetaPixelLoaded) return;
+          window.__branzyMetaPixelLoaded = true;
+
+          !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+              n.callMethod
+                ? n.callMethod.apply(n, arguments)
+                : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = "2.0";
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+          })(
+            window,
+            document,
+            "script",
+            "https://connect.facebook.net/en_US/fbevents.js",
+          );
+
+          window.fbq("init", PIXEL_ID);
+          window.fbq("track", "PageView");
+        };
+
+        // Грузится, пока пользователь явно не отказался (переключатель
+        // «Analytics cookies» в Настройки → Правовая информация или
+        // «Только необходимые» на лендинге).
+        try {
+          if (localStorage.getItem(CONSENT_KEY) !== "necessary") {
+            window.__branzyLoadMetaPixel();
+          }
+        } catch (error) {
+          window.__branzyLoadMetaPixel();
+        }
+
+        window.addEventListener("branzy:cookie-consent", function (event) {
+          if (event.detail && event.detail.analytics === true) {
+            window.__branzyLoadMetaPixel();
+          }
+        });
+      })();
+    </script>
+
+    <!--
+      Google Analytics 4 (свойство branzy-web, поток branzy.app). Как и
+      Метрика, грузится только после согласия на аналитику.
+    -->
+    <script type="text/javascript">
+      (function () {
+        var CONSENT_KEY = "branzy.cookie_consent.v2";
+        var GA_ID = "G-1PJNFVVDZG";
+
+        function loadGa() {
+          if (window.__branzyGaLoaded) {
+            window.gtag("consent", "update", { analytics_storage: "granted" });
+            return;
+          }
+          window.__branzyGaLoaded = true;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () {
+            window.dataLayer.push(arguments);
+          };
+          window.gtag("consent", "default", {
+            analytics_storage: "denied",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+          });
+          window.gtag("consent", "update", { analytics_storage: "granted" });
+          window.gtag("js", new Date());
+          window.gtag("config", GA_ID, { anonymize_ip: true });
+          var queued = window.__branzyGaQueue || [];
+          window.__branzyGaQueue = [];
+          queued.forEach(function (item) {
+            window.gtag("event", item[0], item[1]);
+          });
+          var script = document.createElement("script");
+          script.async = true;
+          script.src =
+            "https://www.googletagmanager.com/gtag/js?id=" +
+            encodeURIComponent(GA_ID);
+          document.head.appendChild(script);
+        }
+
+        try {
+          if (localStorage.getItem(CONSENT_KEY) === "analytics") loadGa();
+        } catch (error) {
+          // Tracking stays disabled when consent storage is unavailable.
+        }
+
+        window.addEventListener("branzy:cookie-consent", function (event) {
+          if (!event.detail) return;
+          if (event.detail.analytics === true) {
+            loadGa();
+          } else if (window.gtag) {
+            window.gtag("consent", "update", { analytics_storage: "denied" });
+          }
+        });
+      })();
+    </script>
+  </head>
+
+  <body style="background-color: #0f172a">
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root">
+      <div
+        id="boot"
+        data-seo="1"
+        style="
+          color: #e4e4e4;
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+          background: linear-gradient(180deg, #0f172a, #020617);
+
+          height: 100dvh;
+          overflow-y: auto;
+        "
+      >
+        <section
+          style="
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 20px;
+          "
+        >
+          <img
+            src="/images/branzy_logo.png"
+            alt="Branzy"
+            width="132"
+            height="132"
+            style="display: block; width: min(132px, 32vw); height: auto"
+          />
+        </section>
+        
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

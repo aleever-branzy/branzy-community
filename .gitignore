@@ -1,0 +1,39 @@
+# Local copies of the original repositories' history
+**/.branzy-git-backup/
+
+# Dependencies, build output and local caches
+**/node_modules/
+**/.expo/
+**/dist/
+**/build/
+**/release/
+**/.venv*/
+**/venv/
+**/__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+
+# Local configuration, credentials and user data
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p8
+*.p12
+*.jks
+*.mobileprovision
+certs/
+db_backups/
+secure_files/
+static_files/user_pics/
+static_files/chat_pics/
+static_files/project_pics/
+# static_files/thumb/ — иконки типов файлов (pdf.png, doc.png…), не пользовательские данные: отслеживаются
+api/MessageNotificationKafka/secrets/
+
+# Self-hosting
+secrets/
+.env.bak.*
+nginx/

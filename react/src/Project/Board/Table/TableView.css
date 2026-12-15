@@ -1,0 +1,46 @@
+.track-table-wrap {
+  position: relative;
+  min-height: 100%;
+  background-color: #fff;
+}
+.track-table { border-collapse: collapse; table-layout: fixed; text-align: left; font-size: 13px; color: #111827; }
+.track-table th, .track-table td { border-right: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; padding: 0 14px; }
+.track-table th:first-child, .track-table td:first-child { border-left: 1px solid #e5e7eb; }
+.track-table th { position: sticky; top: 0; z-index: 2; height: 40px; background: #f9fafb; color: #6b7280; font-size: 11px; font-weight: 500;  }
+.track-table td { height: 48px; background: #fff; }
+.track-table tbody tr { cursor: pointer; }
+.track-table tbody tr:hover td { background: #f9fafb; }
+.track-table-title { display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-size: 14px; font-weight: 500; color: #111827; cursor: pointer; }
+.track-table-title-wrap { position: relative; display: block; flex: 1 1 auto; min-width: 0; }
+.track-table-title-full { position: absolute; z-index: 1; top: -8px; left: -8px; box-sizing: border-box; min-width: calc(100% + 16px); max-width: 520px; width: max-content; padding: 8px; border-radius: 8px; background: #fff; box-shadow: 0 6px 20px rgba(17, 24, 39, .18), 0 0 0 1px #e5e7eb; font-size: 14px; font-weight: 500; line-height: 20px; color: #111827; white-space: normal; overflow-wrap: anywhere; pointer-events: none; }
+.dark .track-table-title-full { background: #111827; color: #d1d5db; box-shadow: 0 6px 20px rgba(0, 0, 0, .5), 0 0 0 1px #374151; }
+.track-table-title:hover { text-decoration: underline; }
+.track-table-title:focus-visible { outline: 2px solid #6366f1; outline-offset: 3px; }
+.track-table-avatars, .track-table-tags { display: flex; align-items: center; gap: 4px; overflow: hidden; }
+.track-table-avatar { display: inline-flex; align-items: center; justify-content: center; width: 27px; height: 27px; overflow: hidden; flex: 0 0 auto; border-radius: 50%; background: #e5e7eb; color: #4b5563; font-size: 10px; font-weight: 600; }
+.track-table-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.track-table-more, .track-table-empty, .track-table-date-cell { color: #9ca3af; }
+.track-table-status-label { display: flex; align-items: center; gap: 7px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #6b7280; }
+.track-table-dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: #b9bec1; }
+.track-table-tag { overflow: hidden; padding: 3px 8px; border-radius: 12px; background: #f3f4f6; color: #4b5563; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.dark .track-table-wrap { background-color: #030712; }
+.dark .track-table { color: #d1d5db; }
+.dark .track-table th, .dark .track-table td { border-color: #1f2937; }
+.dark .track-table th { background: #111827; color: #9ca3af; }
+.dark .track-table td { background: #030712; }
+.dark .track-table tbody tr:hover td { background: #111827; }
+.dark .track-table-title { color: #d1d5db; }
+@media (max-width: 639px) { .track-table-title, .track-table-title-full { font-size: 16px; line-height: 24px; } }
+.dark .track-table-status-label, .dark .track-table-date-cell, .dark .track-table-more, .dark .track-table-empty { color: #9ca3af; }
+.dark .track-table-tag { background: #1f2937; color: #d1d5db; }
+.dark .track-table-avatar { background: #374151; color: #e5e7eb; }
+
+.track-table tbody tr.track-table-group { cursor: default; }
+.track-table tbody tr.track-table-group td { height: 36px; padding: 0 16px; background: rgba(249, 250, 251, .7); }
+.track-table tbody tr.track-table-group:hover td { background: rgba(249, 250, 251, .7); }
+.track-table-group-inner { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: #374151; }
+.track-table-group-dot { width: 10px; height: 10px; }
+.track-table-new { display: flex; width: 100%; align-items: center; gap: 8px; padding-left: 20px; cursor: pointer; text-align: left; color: #9ca3af; }
+.track-table-group-count { font-weight: 400; color: #9ca3af; }
+.dark .track-table tbody tr.track-table-group td, .dark .track-table tbody tr.track-table-group:hover td { background: rgba(17, 24, 39, .6); }
+.dark .track-table-group-inner { color: #e5e7eb; }

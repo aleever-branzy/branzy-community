@@ -1,0 +1,47 @@
+name: Security Baseline
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: "Optional target URL (defaults to STAGING_BASE_URL/PROD_BASE_URL)"
+        required: false
+        type: string
+  schedule:
+    - cron: "30 3 * * 1"
+
+jobs:
+  security-baseline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve target URL
+        id: target
+        env:
+          INPUT_TARGET_URL: ${{ github.event.inputs.target_url }}
+          STAGING_BASE_URL: ${{ vars.STAGING_BASE_URL }}
+          PROD_BASE_URL: ${{ vars.PROD_BASE_URL }}
+        run: |
+          set -euo pipefail
+          TARGET_URL="${INPUT_TARGET_URL:-${STAGING_BASE_URL:-${PROD_BASE_URL:-https://branzy.app}}}"
+          echo "Using target: $TARGET_URL"
+          echo "target_url=$TARGET_URL" >> "$GITHUB_OUTPUT"
+
+      - name: Security headers + sensitive paths smoke-check
+        run: |
+          chmod +x BaseFlaskApp/scripts/security_smoke_check.sh
+          BaseFlaskApp/scripts/security_smoke_check.sh "${{ steps.target.outputs.target_url }}"
+
+      - name: OWASP ZAP baseline
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: ${{ steps.target.outputs.target_url }}
+          fail_action: true
+          cmd_options: "-I -m 5"

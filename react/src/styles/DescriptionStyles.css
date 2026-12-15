@@ -1,0 +1,430 @@
+.desc-style-main h1,
+.tiptap-editor h1 {
+  font-size: 1.5rem; /* text-2xl */
+  line-height: 1.25;
+  font-weight: 700; /* font-bold */
+  margin-top: 0.75rem; /* mt-3 */
+  margin-bottom: 0;
+}
+
+.desc-style-main h2,
+.tiptap-editor h2 {
+  font-size: 1.25rem; /* text-xl */
+  line-height: 1.25;
+  font-weight: 700; /* font-bold */
+  margin-top: 0.75rem; /* mt-3 */
+  margin-bottom: 0;
+}
+
+.desc-style-main h3,
+.tiptap-editor h3 {
+  font-size: 1rem; /* фактический результат GptMarkdown h3, т.к. text-md не генерируется */
+  line-height: 1.25;
+  font-weight: 700; /* font-bold */
+  margin-top: 0.75rem; /* mt-3 */
+  margin-bottom: 0;
+}
+
+.desc-style-main p,
+.tiptap-editor p {
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem; /* mb-4 */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.desc-style-main a,
+.tiptap-editor a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-decoration: underline; /* underline, как в GptMarkdown */
+  text-underline-offset: 2px; /* underline-offset-2 */
+}
+
+.desc-style-main a:hover,
+.tiptap-editor a:hover {
+  opacity: 0.9; /* hover:opacity-90 */
+}
+
+.tiptap-editor .ProseMirror {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Списки как в GptMarkdown: pl-5 mb-5 */
+.desc-style-main ul,
+.desc-style-main ol,
+.tiptap-editor ul,
+.tiptap-editor ol {
+  font-size: 1rem;
+  margin-top: 0;
+  margin-bottom: 1.25rem; /* mb-5 */
+  padding-left: 1.25rem; /* pl-5 */
+}
+
+/* ul ~ list-disc, ol ~ list-decimal */
+.desc-style-main ul,
+.tiptap-editor ul {
+  list-style-type: disc;
+}
+
+.desc-style-main ol,
+.tiptap-editor ol {
+  list-style-type: decimal;
+}
+
+/* li ~ небольшие вертикальные отступы, как my-[2px] в GptMarkdown */
+.desc-style-main li,
+.tiptap-editor li {
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+
+/* Немного стилизации маркера в духе slate-400 */
+.desc-style-main li::marker,
+.tiptap-editor li::marker {
+  color: #595d64; /* slate-400 */
+  font-size: 0.9rem; /* text-base */
+}
+
+.desc-style-main ul:has(> li > label > input[type="checkbox"]),
+.tiptap-editor ul:has(> li > label > input[type="checkbox"]) {
+  list-style: none;
+  padding-left: 0;
+}
+
+.desc-style-main li:has(> label > input[type="checkbox"]),
+.tiptap-editor li:has(> label > input[type="checkbox"]) {
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.desc-style-main li:has(> label > input[type="checkbox"])::marker,
+.tiptap-editor li:has(> label > input[type="checkbox"])::marker {
+  content: "";
+}
+
+.desc-style-main li:has(> label > input[type="checkbox"]) > label,
+.tiptap-editor li:has(> label > input[type="checkbox"]) > label {
+  margin-top: 0.15rem;
+}
+
+.desc-style-main input[type="checkbox"],
+.tiptap-editor input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.desc-style-main input[type="checkbox"]:disabled,
+.tiptap-editor input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+}
+
+.desc-style-main li:has(> label > input[type="checkbox"]) > div,
+.tiptap-editor li:has(> label > input[type="checkbox"]) > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.desc-style-main li:has(> label > input[type="checkbox"]) > div p,
+.tiptap-editor li:has(> label > input[type="checkbox"]) > div p {
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.desc-style-main li:has(> label > input[type="checkbox"]:checked) > div,
+.desc-style-main li:has(> label > input[type="checkbox"]:checked) > div p,
+.tiptap-editor li:has(> label > input[type="checkbox"]:checked) > div,
+.tiptap-editor li:has(> label > input[type="checkbox"]:checked) > div p {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.desc-style-main
+  li:has(> label > input[type="checkbox"])
+  ul:has(> li > label > input[type="checkbox"]),
+.tiptap-editor
+  li:has(> label > input[type="checkbox"])
+  ul:has(> li > label > input[type="checkbox"]) {
+  margin-top: 0.5rem;
+  padding-left: 1.5rem;
+}
+
+.desc-style-main hr,
+.tiptap-editor hr {
+  margin-top: 0;
+  margin-bottom: 1.25rem; /* mb-5 */
+  border: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #cbd5e1, transparent); /* slate-300 */
+}
+
+.dark .desc-style-main hr,
+.dark .tiptap-editor hr {
+  background: linear-gradient(to right, transparent, #475569, transparent); /* slate-600 */
+}
+
+/* Код как в GptMarkdown: pre — rounded-xl bg-slate-200/60 p-3, code — rounded bg-slate-200/70 px-1 */
+.desc-style-main pre,
+.tiptap-editor pre {
+  overflow-x: auto;
+  border-radius: 0.75rem; /* rounded-xl */
+  background: rgba(226, 232, 240, 0.6); /* slate-200/60 */
+  padding: 0.75rem; /* p-3 */
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 1.25rem; /* mb-5 */
+}
+
+.dark .desc-style-main pre,
+.dark .tiptap-editor pre {
+  background: rgba(31, 41, 55, 0.7); /* gray-800/70 */
+}
+
+.desc-style-main code,
+.tiptap-editor code {
+  border-radius: 0.25rem; /* rounded */
+  background: rgba(226, 232, 240, 0.7); /* slate-200/70 */
+  padding: 1px 0.25rem; /* py-[1px] px-1 */
+}
+
+.dark .desc-style-main code,
+.dark .tiptap-editor code {
+  background: rgba(55, 65, 81, 0.7); /* gray-700/70 */
+}
+
+.desc-style-main pre code,
+.tiptap-editor pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.dark .desc-style-main pre code,
+.dark .tiptap-editor pre code {
+  background: transparent;
+}
+
+.desc-style-main .tableWrapper,
+.tiptap-editor .tableWrapper {
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.desc-style-main table,
+.tiptap-editor table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  table-layout: fixed;
+}
+
+.tiptap-editor .tableWrapper table {
+  margin: 0;
+}
+
+.desc-style-main th,
+.desc-style-main td,
+.tiptap-editor th,
+.tiptap-editor td {
+  border: 1px solid #d1d5db;
+  padding: 0.45rem 0.6rem;
+  vertical-align: top;
+}
+
+.tiptap-editor .ProseMirror th,
+.tiptap-editor .ProseMirror td {
+  position: relative;
+  box-sizing: border-box;
+}
+
+.desc-style-main th,
+.tiptap-editor th {
+  background: #f3f4f6;
+  font-weight: 600;
+  text-align: left;
+}
+
+.tiptap-editor .selectedCell {
+  position: relative;
+}
+
+.tiptap-editor .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(99, 102, 241, 0.18);
+  pointer-events: none;
+}
+
+.tiptap-editor .column-resize-handle {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  bottom: 0;
+  width: 4px;
+  z-index: 20;
+  background-color: #6366f1;
+  pointer-events: none;
+}
+
+.tiptap-editor .ProseMirror.resize-cursor {
+  cursor: col-resize;
+}
+
+.dark .desc-style-main th,
+.dark .tiptap-editor th {
+  background: #1f2937;
+}
+
+.dark .desc-style-main th,
+.dark .desc-style-main td,
+.dark .tiptap-editor th,
+.dark .tiptap-editor td {
+  border-color: #4b5563;
+}
+
+/* Tighter spacing for chat/solution blocks */
+
+.desc-style-mini h2 {
+  font-size: 1.1rem; /* чуть меньше, чем text-2xl */
+  line-height: 1.3rem;
+  font-weight: 600; /* font-semibold */
+  letter-spacing: -0.01em;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.desc-style-mini h3 {
+  font-size: 1rem; /* чуть меньше, чем text-2xl */
+  line-height: 1.2rem;
+  font-weight: 600; /* font-semibold */
+  letter-spacing: -0.01em;
+  margin-top: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.desc-style-mini p {
+  font-size: 0.875rem; /* text-sm */
+  margin-top: 0rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.25rem;
+}
+
+.desc-style-mini ul,
+.desc-style-mini ol {
+  margin-top: 0.6rem;
+  margin-bottom: 0.6rem;
+  padding-left: 1.2rem;
+  font-size: 0.875rem; /* text-sm */
+}
+
+.desc-style-mini ul {
+  list-style-type: disc;
+}
+
+.desc-style-mini ol {
+  list-style-type: decimal;
+}
+
+.desc-style-mini li {
+  margin-top: 0rem;
+  margin-bottom: 0.2rem;
+}
+
+.desc-style-mini li > p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.desc-style-mini li::marker {
+  color: #595d64; /* slate-400 */
+  font-size: 0.9rem; /* text-base */
+}
+
+.desc-style-mini ul:has(> li > label > input[type="checkbox"]) {
+  list-style: none;
+  padding-left: 0;
+}
+
+.desc-style-mini li:has(> label > input[type="checkbox"]) {
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.desc-style-mini li:has(> label > input[type="checkbox"])::marker {
+  content: "";
+}
+
+.desc-style-mini li:has(> label > input[type="checkbox"]) > label {
+  margin-top: 0.15rem;
+}
+
+.desc-style-mini li:has(> label > input[type="checkbox"]) > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.desc-style-mini li:has(> label > input[type="checkbox"]) > div > p {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desc-style-mini li:has(> label > input[type="checkbox"]:checked) > div,
+.desc-style-mini li:has(> label > input[type="checkbox"]:checked) > div > p {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.desc-style-mini
+  li:has(> label > input[type="checkbox"])
+  ul:has(> li > label > input[type="checkbox"]) {
+  margin-top: 0.35rem;
+  padding-left: 1.2rem;
+}
+
+.desc-style-mini hr {
+  margin-top: 0rem;
+  margin-bottom: 0rem;
+}
+
+.description-custom-diff {
+  overflow: visible;
+}
+
+.description-custom-diff-row {
+  color: inherit;
+}
+
+.description-custom-diff-row > .whitespace-normal > :first-child {
+  margin-top: 0 !important;
+}
+
+.description-custom-diff-row > .whitespace-normal > :last-child {
+  margin-bottom: 0 !important;
+}
+
+.description-custom-diff-row--added {
+  color: #15803d;
+}
+
+.description-custom-diff-row--removed {
+  color: #dc2626;
+}
+
+.dark .description-custom-diff-row--added {
+  color: #86efac;
+}
+
+.dark .description-custom-diff-row--removed {
+  color: #fca5a5;
+}

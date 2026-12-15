@@ -1,0 +1,181 @@
+de:
+  common:
+    direct_messages: "Direktnachrichten"
+    chat_fallback: "Chat"
+    task_link_label: "Link zur Aufgabe"
+    chat_link_label: "Link zum Chat"
+  welcome_new_user:
+    mail:
+      title: "Willkommen bei Branzy!"
+      preheader: "Chats, Aufgaben und Meetings Ihres Teams an einem Ort."
+      greeting: "Hallo %{name}!"
+      greeting_anonymous: "Hallo!"
+      intro_signup: "Danke für Ihre Registrierung bei Branzy. Schön, dass Sie dabei sind: Chats, Aufgaben und Meetings Ihres Teams finden Sie hier an einem Ort."
+      intro_scim: "Der Administrator Ihres Unternehmens hat für Sie ein Branzy-Konto erstellt, in dem Chats, Aufgaben und Meetings des Teams an einem Ort zusammenlaufen. Alles ist bereit für den Start."
+      features_title: "Womit Sie anfangen können"
+      feature_chat_title: "Sachlich kommunizieren"
+      feature_chat_text: "Direktchats, Gruppen und Kanäle. Aus jeder Nachricht lässt sich eine Aufgabe machen."
+      feature_tasks_title: "Aufgaben im Blick behalten"
+      feature_tasks_text: "Boards, Fristen und Verantwortliche: Den Stand eines Projekts sehen Sie ohne zusätzliche Calls."
+      feature_meetings_title: "Meetings planen"
+      feature_meetings_text: "Kalender, Erinnerungen und Anrufe – direkt in der App."
+      cta: "Branzy öffnen"
+      help: "Fragen? Schreiben Sie uns: %{support_email}."
+      signature: "Viele Grüße, Ihr Branzy-Team"
+      footer: "Sie erhalten diese E-Mail, weil für %{email} ein Branzy-Konto erstellt wurde."
+  email_verification_code:
+    mail:
+      title: "%{code} – Ihr Bestätigungscode für die Branzy-E-Mail-Adresse"
+      body: "<p>Ihr Bestätigungscode für die E-Mail-Adresse bei Branzy:</p> <p style=\"font-size:28px;letter-spacing:8px\"><strong>%{code}</strong></p> <p>Geben Sie diese %{digits} Ziffern in der App ein. Der Code ist 10 Minuten gültig.</p> <p>Wenn Sie diesen Code nicht angefordert haben, ignorieren Sie diese E-Mail einfach.</p>"
+  send_message_task:
+    mail:
+      title: "Nachricht in „%{task_name}“"
+      body: "%{sender_name} schrieb: „%{message}“. %{link_label}: %{message_url}"
+  send_message_private:
+    mail:
+      title: "Direktnachricht von „%{sender_name}“"
+      body: "%{sender_name}: „%{message}“\n\nUm zu antworten, folgen Sie dem Link %{message_url}"
+  send_message_group:
+    mail:
+      title: "Nachricht in „%{chat_title}“"
+      body: "%{sender_name} in „%{chat_title}“: „%{message}“\n\nUm zu antworten, folgen Sie dem Link %{message_url}"
+  update_column:
+    mail:
+      title: "Statusänderung in „%{task_name}“"
+      body: "Die Aufgabe „%{task_name}“ hat den Status „%{status}“ erhalten. Link zur Aufgabe: https://branzy.app/web_app/project/board/%{project_id}/task/%{task_id}"
+  update_column_status_to_success:
+    mail:
+      title: "Arbeit an der Aufgabe „%{task_name}“ abgeschlossen"
+      body: "Die Arbeit an der Aufgabe „%{task_name}“ in der Spalte „%{column_name}“ ist abgeschlossen. Die Aufgabe kann jetzt weitergehen. Link zur Aufgabe: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  update_column_status_to_default:
+    mail:
+      title: "Aufgabe „%{task_name}“ wieder in Arbeit"
+      body: "Die Aufgabe „%{task_name}“ wurde in der Spalte „%{column_name}“ wieder in Arbeit genommen. Link zur Aufgabe: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_subscriber:
+    mail:
+      title: "Sie wurden zur Aufgabe „%{task_name}“ hinzugefügt"
+      body: "%{user_initiator_name} hat Sie zur Aufgabe „%{task_name}“ hinzugefügt. Link zur Aufgabe: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  remove_subscriber:
+    mail:
+      title: "Sie wurden aus der Aufgabe „%{task_name}“ entfernt"
+      body: "%{user_initiator_name} hat Sie aus der Aufgabe „%{task_name}“ entfernt. Link zur Aufgabe: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_role:
+    mail:
+      title: "Ihnen wurde eine Rolle in „%{task_name}“ zugewiesen"
+      body: "%{user_initiator_name} hat Ihnen in der Aufgabe %{task_name} die Rolle „%{role}“ zugewiesen. Link zur Aufgabe: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  new_lead_task:
+    mail:
+      title: "Neue Anfrage im Projekt „%{project_name}“"
+      body: "Eine neue Aufgabe wurde erstellt: „%{task_name}“.\n\nLink zur Aufgabe: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  project_invite:
+    mail:
+      title: "%{inviter_name} lädt Sie in das Projekt „%{project_name}“ ein"
+      body: "<p>Hallo!</p>\n<p><b>%{inviter_name}</b> lädt Sie in das Projekt <b>„%{project_name}“</b> bei Branzy ein.</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">Anmelden und Einladung annehmen</a></p>\n<p style=\"color:#888;font-size:12px;\">Wenn Sie diese E-Mail nicht erwartet haben, ignorieren Sie sie einfach.</p>"
+  project_invite_new_user:
+    mail:
+      title: "%{inviter_name} lädt Sie zu Branzy ein"
+      body: "<p>Hallo!</p>\n<p><b>%{inviter_name}</b> hat Sie in das Projekt <b>„%{project_name}“</b> bei Branzy eingeladen.</p>\n<p>Registrieren Sie sich, um die Einladung anzunehmen:</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">Registrieren</a></p>\n<p style=\"color:#888;font-size:12px;\">Wenn Sie diese E-Mail nicht erwartet haben, ignorieren Sie sie einfach.</p>"
+  push:
+    new_message: "Neue Nachricht"
+    new_message_body: "%{sender_name}: neue Nachricht"
+    meeting: "Meeting"
+  start_phrase:
+    started: "hat bereits begonnen"
+    in_minutes_one: "in %{n} Minute"
+    in_minutes_other: "in %{n} Minuten"
+    in_hours_one: "in %{n} Stunde"
+    in_hours_other: "in %{n} Stunden"
+    in_days_one: "in %{n} Tag"
+    in_days_other: "in %{n} Tagen"
+  meeting_invite:
+    push:
+      canceled: "Meeting abgesagt"
+      updated: "Meeting geändert"
+      invited: "Einladung zu einem Meeting"
+      started: "Das Meeting hat begonnen"
+      starts: "%{title} · Beginn %{phrase}"
+    mail:
+      canceled_title: "Meeting abgesagt: %{title}"
+      canceled_body: "<p>Das Meeting <b>%{title}</b> wurde abgesagt.</p>"
+      updated_title: "Meeting geändert: %{title}"
+      updated_body: "<p>Das Meeting <b>%{title}</b> wurde geändert. Beginn: %{when}.</p>"
+      invited_title: "Einladung: %{title}"
+      invited_body: "<p>Sie wurden zum Meeting <b>%{title}</b> eingeladen. Beginn: %{when}.</p>"
+  meeting_reminder:
+    title_one: "In %{n} Minute: %{meeting_title}"
+    title_other: "In %{n} Minuten: %{meeting_title}"
+    body_one: "Das Meeting beginnt in %{n} Minute"
+    body_other: "Das Meeting beginnt in %{n} Minuten"
+  meeting_results:
+    ready: "Transkript fertig"
+    ready_with_proposals_one: "Transkript fertig · %{n} Vorschlag wartet auf Ihre Entscheidung"
+    ready_with_proposals_other: "Transkript fertig · %{n} Vorschläge warten auf Ihre Entscheidung"
+    mail:
+      subject: "Meeting-Zusammenfassung: %{title}"
+      untitled: "Meeting"
+      summary: "Zusammenfassung"
+      decisions: "Entscheidungen"
+      facts: "Fakten"
+      tasks: "Aufgaben"
+      cta: "In Branzy öffnen"
+      footer: "Automatisch von Branzy aus der Aufzeichnung des Meetings erstellt."
+      due: "bis %{date}"
+  call_participant:
+    joined: "%{name} ist „%{title}“ beigetreten"
+    joined_unknown: "Ein neuer Teilnehmer ist „%{title}“ beigetreten"
+    guest: "Gast"
+    guest_named: "%{name} (Gast)"
+  task_deadline:
+    tomorrow_body: "Die Aufgabe ist morgen fällig"
+    today_body: "Die Aufgabe ist heute fällig"
+    tomorrow_subtitle: "Fällig morgen"
+    today_subtitle: "Fällig heute"
+    mail:
+      tomorrow_title: "Schließen Sie Ihre Aufgaben bis morgen ab"
+      today_title: "Heute fällige Aufgaben"
+      expired_title: "Überfällige Aufgaben"
+      default_title: "Aufgabenliste"
+      kicker_overdue: "Überfällig"
+      kicker_soon: "Bald fällig"
+      footer: "Dies ist eine automatische Erinnerung von Branzy. Benachrichtigungen lassen sich in den Projekteinstellungen anpassen."
+  change_action:
+    change_column: "In die Spalte %{column} verschoben"
+    add_subscriber: "%{user} zur Aufgabe hinzugefügt"
+    remove_subscriber: "%{user} aus der Aufgabe entfernt"
+    add_role: "%{user} wurde die Rolle %{role} zugewiesen"
+    work_completed: "Arbeit an der Aufgabe in der Spalte „%{column}“ abgeschlossen"
+    work_resumed: "Arbeit an der Aufgabe in der Spalte „%{column}“ wieder aufgenommen"
+  task_notify:
+    subtitle: "Erinnerung"
+    at_time: "Die Aufgabe ist jetzt fällig"
+    in_5m: "Die Aufgabe ist in 5 Minuten fällig"
+    in_15m: "Die Aufgabe ist in 15 Minuten fällig"
+    in_30m: "Die Aufgabe ist in 30 Minuten fällig"
+    in_1h: "Die Aufgabe ist in 1 Stunde fällig"
+    in_2h: "Die Aufgabe ist in 2 Stunden fällig"
+    in_1d: "Die Aufgabe ist morgen fällig"
+    generic: "Die Aufgabe ist bald fällig"
+  approval:
+    subtitle: "Freigabe"
+    requestSubtitle: "Anfrage"
+    request_waiting: "Eine Anfrage wartet auf deine Freigabe"
+    request_approved: "Anfrage genehmigt"
+    request_rejected: "Anfrage abgelehnt"
+    request_assigned: "Du hast eine Aufgabe aus einer Anfrage erhalten"
+    request_task_created: "Aus deiner Anfrage wurde eine Aufgabe erstellt"
+    request_no_executors: "Aufgabe aus einer Anfrage ohne Zuständige erstellt"
+    request_form_broken: "Eine Anfrage konnte nicht gesendet werden: Prüfe ihre Einstellungen"
+    openRequest: "Anfrage öffnen"
+    assignmentSubtitle: "Auftrag"
+    assignment: "Ihnen wurde eine Aufgabe übertragen"
+    assignment_returned: "Der Auftrag wurde zurückgegeben"
+    assigned: "Wartet auf Ihre Freigabe"
+    reminder: "Die Freigabefrist läuft bald ab"
+    auto: "Frist abgelaufen: standardmäßig freigegeben"
+    approved: "Die Aufgabe wurde freigegeben"
+    rejected: "Die Aufgabe wurde nicht freigegeben"
+    open: "Aufgabe öffnen"
+  approval_mail:
+    mail:
+      title: "%{headline}: %{title_name}"
+      body: "<p><b>%{headline}</b></p>\n<p>%{task_name}</p>\n<p><a href=\"%{url}\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">%{button}</a></p>"

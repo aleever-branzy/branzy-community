@@ -1,0 +1,9 @@
+# Дополнения к api/BaseFlaskApp/requirements.txt для единого образа всех Python-сервисов
+# (docker compose). Dockerfile.api ставит сначала базовый файл, затем этот.
+psycopg2-binary==2.9.7
+gunicorn>=22,<24
+beautifulsoup4>=4.12
+python-i18n>=0.3.9
+PyYAML>=6
+Flask-APScheduler>=1.13
+opensearch-py>=2.4,<3

@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "blue_monster",
+      "title": "Blue Monster",
+      "cover": "happy.png",
+      "stickers": [
+        "rocket",
+        "heart",
+        "glasses",
+        "cookies",
+        "thinking",
+        "happy",
+        "blink",
+        "thumbs_up",
+        "angry",
+        "crying",
+        "screaming",
+        "disgusting",
+        "hands_up",
+        "celebrating",
+        "welcome",
+        "laughing",
+        "laughing_hardly",
+        "no_way",
+        "playing",
+        "video_call"
+      ]
+    },
+    {
+      "id": "red_dragon",
+      "title": "Red Dragon",
+      "cover": "1_hello.png",
+      "stickers": [
+        "1_hello",
+        "2_love_it",
+        "3_love",
+        "4_redo",
+        "5_hot",
+        "6_cold",
+        "7_chilling",
+        "8_success",
+        "9_tired",
+        "10_angry",
+        "11_shocked",
+        "12_thinking",
+        "13_waiting",
+        "14_hidding",
+        "15_flying"
+      ]
+    },
+    {
+      "id": "white_kitty",
+      "title": "White Kitty",
+      "cover": "1_hello.png",
+      "stickers": [
+        "1_hello",
+        "2_love_it",
+        "3_love",
+        "4_redo",
+        "5_hot",
+        "6_cold",
+        "7_chilling",
+        "8_success",
+        "9_tired",
+        "10_angry",
+        "11_shocked",
+        "12_thinking",
+        "13_waiting",
+        "14_upset",
+        "15_plaing",
+        "laughing",
+        "laughing_hardly",
+        "no_way",
+        "playing",
+        "video_call"
+      ]
+    }
+  ]
+}

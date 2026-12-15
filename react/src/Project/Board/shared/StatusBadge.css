@@ -1,0 +1,4 @@
+.track-status-badge { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; min-width: 0; padding: 3px 8px; border-radius: 6px; color: #374151; font-size: 12px; font-weight: 500; vertical-align: middle; }
+.track-status-dot { display: inline-block; width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: #9ca3af; }
+.track-status-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dark .track-status-badge { color: #e5e7eb; }

@@ -1,0 +1,191 @@
+ru:
+  common:
+    direct_messages: "Личные сообщения"
+    chat_fallback: "Чат"
+    task_link_label: "Ссылка на задачу"
+    chat_link_label: "Ссылка на чат"
+  welcome_new_user:
+    mail:
+      title: "Добро пожаловать в Branzy!"
+      preheader: "Чаты, задачи и встречи вашей команды — в одном месте."
+      greeting: "Здравствуйте, %{name}!"
+      greeting_anonymous: "Здравствуйте!"
+      intro_signup: "Спасибо за регистрацию в Branzy. Мы рады, что вы с нами: чаты, задачи и встречи вашей команды собраны здесь в одном месте."
+      intro_scim: "Администратор вашей компании создал для вас аккаунт в Branzy, где чаты, задачи и встречи команды собраны в одном месте. Всё готово, чтобы начать работу."
+      features_title: "С чего начать"
+      feature_chat_title: "Общайтесь по делу"
+      feature_chat_text: "Личные чаты, группы и каналы. Из любого сообщения можно сделать задачу."
+      feature_tasks_title: "Ведите задачи"
+      feature_tasks_text: "Доски, сроки и исполнители: статус проекта виден без лишних созвонов."
+      feature_meetings_title: "Планируйте встречи"
+      feature_meetings_text: "Календарь, напоминания и звонки — прямо в приложении."
+      cta: "Открыть Branzy"
+      help: "Остались вопросы? Напишите нам: %{support_email}."
+      signature: "С уважением, команда Branzy"
+      footer: "Вы получили это письмо, потому что для адреса %{email} создан аккаунт в Branzy."
+  email_verification_code:
+    mail:
+      title: "%{code} — код подтверждения почты Branzy"
+      body: "<p>Код подтверждения почты в Branzy:</p> <p style=\"font-size:28px;letter-spacing:8px\"><strong>%{code}</strong></p> <p>Введите эти %{digits} цифр в приложении. Код действует 10 минут.</p> <p>Если вы не запрашивали код, просто проигнорируйте это письмо.</p>"
+  send_message_task:
+    mail:
+      title: "Сообщение в \"%{task_name}\""
+      body: "%{sender_name} написал \"%{message}\". %{link_label}: %{message_url}"
+  send_message_private:
+    mail:
+      title: "Личное сообщение от \"%{sender_name}\""
+      body: "%{sender_name}: \"%{message}\"\n\nЧтобы ответить, перейдите по ссылке %{message_url}"
+  send_message_group:
+    mail:
+      title: "Сообщение в \"%{chat_title}\""
+      body: "%{sender_name} в \"%{chat_title}\": \"%{message}\"\n\nЧтобы ответить, перейдите по ссылке %{message_url}"
+  update_column:
+    mail:
+      title: "Изменение статуса в \"%{task_name}\""
+      body: "Задача \"%{task_name}\" изменила статус на \"%{status}\". Ссылка на задачу: https://branzy.app/web_app/project/board/%{project_id}/task/%{task_id}"
+  update_column_status_to_success:
+    mail:
+      title: "Завершены работы над задачей \"%{task_name}\""
+      body: "Завершены работы по задаче \"%{task_name}\" в колонке \"%{column_name}\". Теперь задача готова к переносу. Ссылка на задачу: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  update_column_status_to_default:
+    mail:
+      title: "Возвращена в работу задача \"%{task_name}\""
+      body: "Задача \"%{task_name}\" возвращена в работу в колонке \"%{column_name}\". Ссылка на задачу: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_subscriber:
+    mail:
+      title: "Вы добавлены к задаче \"%{task_name}\""
+      body: "%{user_initiator_name} добавил вас к задаче \"%{task_name}\". Ссылка на задачу: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  remove_subscriber:
+    mail:
+      title: "Вы удалены из задачи \"%{task_name}\""
+      body: "%{user_initiator_name} удалил вас из задачи \"%{task_name}\". Ссылка на задачу: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  add_role:
+    mail:
+      title: "Вам назначена роль в \"%{task_name}\""
+      body: "%{user_initiator_name} назначил вам роль \"%{role}\" в задаче %{task_name}. Ссылка на задачу: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  new_lead_task:
+    mail:
+      title: "Новая заявка в проекте \"%{project_name}\""
+      body: "Создана новая задача: \"%{task_name}\".\n\nСсылка на задачу: https://branzy.app/web_app/project/%{project_id}/board/task/%{task_id}"
+  company_invite:
+    mail:
+      title: "%{inviter_name} приглашает вас в %{company_name}"
+      body: "<p>%{inviter_name} приглашает вас в компанию <b>%{company_name}</b> в Branzy.</p><p><a href=\"https://branzy.app/web_app/people\">Войдите или зарегистрируйтесь, чтобы посмотреть приглашение</a>.</p>"
+  project_invite:
+    mail:
+      title: "%{inviter_name} приглашает вас в проект «%{project_name}»"
+      body: "<p>Привет!</p>\n<p><b>%{inviter_name}</b> приглашает вас в проект <b>«%{project_name}»</b> в Branzy.</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">Войти и принять приглашение</a></p>\n<p style=\"color:#888;font-size:12px;\">Если вы не ожидали этого письма — просто проигнорируйте его.</p>"
+  project_invite_new_user:
+    mail:
+      title: "%{inviter_name} приглашает вас в Branzy"
+      body: "<p>Привет!</p>\n<p><b>%{inviter_name}</b> пригласил вас в проект <b>«%{project_name}»</b> на Branzy.</p>\n<p>Зарегистрируйтесь, чтобы принять приглашение:</p>\n<p><a href=\"https://branzy.app\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">Зарегистрироваться</a></p>\n<p style=\"color:#888;font-size:12px;\">Если вы не ожидали этого письма — просто проигнорируйте его.</p>"
+  push:
+    new_message: "Новое сообщение"
+    new_message_body: "%{sender_name}: новое сообщение"
+    meeting: "Встреча"
+  start_phrase:
+    started: "уже началась"
+    in_minutes_one: "через %{n} минуту"
+    in_minutes_few: "через %{n} минуты"
+    in_minutes_many: "через %{n} минут"
+    in_hours_one: "через %{n} час"
+    in_hours_few: "через %{n} часа"
+    in_hours_many: "через %{n} часов"
+    in_days_one: "через %{n} день"
+    in_days_few: "через %{n} дня"
+    in_days_many: "через %{n} дней"
+  meeting_invite:
+    push:
+      canceled: "Встреча отменена"
+      updated: "Встреча изменена"
+      invited: "Приглашение на встречу"
+      started: "Встреча началась"
+      starts: "%{title} · начало %{phrase}"
+    mail:
+      canceled_title: "Отмена встречи: %{title}"
+      canceled_body: "<p>Встреча <b>%{title}</b> отменена.</p>"
+      updated_title: "Изменение встречи: %{title}"
+      updated_body: "<p>Встреча <b>%{title}</b> изменена. Начало: %{when}.</p>"
+      invited_title: "Приглашение: %{title}"
+      invited_body: "<p>Вас пригласили на встречу <b>%{title}</b>. Начало: %{when}.</p>"
+  meeting_reminder:
+    title_one: "Через %{n} минуту: %{meeting_title}"
+    title_few: "Через %{n} минуты: %{meeting_title}"
+    title_many: "Через %{n} минут: %{meeting_title}"
+    body_one: "Встреча начнётся через %{n} минуту"
+    body_few: "Встреча начнётся через %{n} минуты"
+    body_many: "Встреча начнётся через %{n} минут"
+  meeting_results:
+    ready: "Расшифровка готова"
+    ready_with_proposals_one: "Расшифровка готова · %{n} предложение ждёт вашего решения"
+    ready_with_proposals_few: "Расшифровка готова · %{n} предложения ждут вашего решения"
+    ready_with_proposals_many: "Расшифровка готова · %{n} предложений ждут вашего решения"
+    mail:
+      subject: "Итоги встречи: %{title}"
+      untitled: "Встреча"
+      summary: "Резюме"
+      decisions: "Решения"
+      facts: "Факты"
+      tasks: "Задачи"
+      cta: "Открыть в Branzy"
+      footer: "Подготовлено Branzy автоматически по записи встречи."
+      due: "до %{date}"
+  call_participant:
+    joined: "%{name} присоединился к «%{title}»"
+    joined_unknown: "Новый участник присоединился к «%{title}»"
+    guest: "Гость"
+    guest_named: "%{name} (гость)"
+  task_deadline:
+    tomorrow_body: "Срок задачи истекает завтра"
+    today_body: "Срок задачи истекает сегодня"
+    tomorrow_subtitle: "Срок завтра"
+    today_subtitle: "Срок сегодня"
+    mail:
+      tomorrow_title: "Успейте завершить задачи до завтра"
+      today_title: "Сегодня истекает срок по задачам"
+      expired_title: "Список просроченных задач"
+      default_title: "Список задач"
+      kicker_overdue: "Просрочено"
+      kicker_soon: "Скоро дедлайн"
+      footer: "Это автоматическое напоминание Branzy. Настроить уведомления можно в настройках проекта."
+  change_action:
+    change_column: "Перенесена в колонку %{column}"
+    add_subscriber: "К задаче добавлен %{user}"
+    remove_subscriber: "Из задачи удален %{user}"
+    add_role: "Пользователю %{user} была назначена роль %{role}"
+    work_completed: "Работа над задачей в колонке \"%{column}\" завершена"
+    work_resumed: "Работа над задачей в колонке \"%{column}\" возобновлена"
+  task_notify:
+    subtitle: "Напоминание"
+    at_time: "Срок задачи наступил"
+    in_5m: "Срок задачи через 5 минут"
+    in_15m: "Срок задачи через 15 минут"
+    in_30m: "Срок задачи через 30 минут"
+    in_1h: "Срок задачи через 1 час"
+    in_2h: "Срок задачи через 2 часа"
+    in_1d: "Срок задачи завтра"
+    generic: "Скоро срок задачи"
+  approval:
+    subtitle: "Согласование"
+    requestSubtitle: "Заявка"
+    request_waiting: "Заявка ждёт вашего согласования"
+    request_approved: "Заявка согласована"
+    request_rejected: "Заявка не согласована"
+    request_assigned: "Вам пришла задача по заявке"
+    request_task_created: "По вашей заявке создана задача"
+    request_no_executors: "Задача по заявке создана без исполнителей"
+    request_form_broken: "Заявку не удалось отправить: проверьте её настройки"
+    openRequest: "Открыть заявку"
+    assignmentSubtitle: "Поручение"
+    assignment: "Вам поручили задачу"
+    assignment_returned: "Поручение вернули"
+    assigned: "Задача ждёт вашего согласования"
+    reminder: "Скоро истекает срок согласования"
+    auto: "Срок вышел: согласовано по умолчанию"
+    approved: "Задача согласована"
+    rejected: "Задача не согласована"
+    open: "Открыть задачу"
+  approval_mail:
+    mail:
+      title: "%{headline}: %{title_name}"
+      body: "<p><b>%{headline}</b></p>\n<p>%{task_name}</p>\n<p><a href=\"%{url}\" style=\"display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;\">%{button}</a></p>"

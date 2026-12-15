@@ -1,0 +1,21 @@
+/build
+/dist
+/node_modules
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Env
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+
+# Virtual envs
+venv/
+.venv/

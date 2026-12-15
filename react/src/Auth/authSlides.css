@@ -1,0 +1,42 @@
+.auth-slide-content {
+  position: absolute;
+  inset: max(17%, 6.5rem) clamp(16px, 4vw, 64px) 10%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  container-type: size;
+}
+
+.auth-preview {
+  position: relative;
+  width: min(100%, 840px, calc(100cqh * var(--preview-ratio)));
+  aspect-ratio: var(--preview-ratio);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f7f8fb;
+  box-shadow: 0 24px 60px rgb(14 23 39 / 32%), 0 0 0 1px rgb(255 255 255 / 65%);
+}
+
+.auth-preview-viewport {
+  position: absolute;
+  inset: 0 clamp(10px, 1vw, 16px);
+  overflow: hidden;
+}
+
+.auth-preview img {
+  position: absolute;
+  left: -26.25%;
+  top: 0;
+  max-width: none;
+  width: 126.25%;
+}
+
+.auth-preview--board { --preview-ratio: 1.57; }
+.auth-preview--gantt { --preview-ratio: 2.23; }
+.auth-preview--task { --preview-ratio: 1.42; }
+
+@media (max-height: 670px) {
+  .auth-slide-content > :not(.auth-preview) {
+    zoom: 0.8;
+  }
+}

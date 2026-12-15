@@ -1,0 +1,34 @@
+/* Небо шапки «Сегодня». Светлая тема — пастель с тёмным текстом,
+   тёмная — глубокие цвета со светлым. --s1…--s4 идут сверху вниз. */
+.greeting-sky[data-scene="morning"] {
+  --s1: #dbe9fa; --s2: #e6ebfa; --s3: #f8e8e8; --s4: #fdefdc;
+  --hill1: #d3d8ec; --hill2: #bfc6e0; --ink: #27304f; --orb: #ffe39a; --star: #fff; --window: #f2b45c;
+}
+.greeting-sky[data-scene="day"] {
+  --s1: #d6ebfc; --s2: #e0f0fc; --s3: #eaf5fd; --s4: #f4fafe;
+  --hill1: #d3e8d8; --hill2: #bddbc7; --ink: #173454; --orb: #ffdf78; --star: #fff; --window: #f2b45c;
+}
+.greeting-sky[data-scene="evening"] {
+  --s1: #dedbf4; --s2: #eaddf1; --s3: #f7dde6; --s4: #fde5d6;
+  --hill1: #cdc0e0; --hill2: #b7a9d1; --ink: #33294f; --orb: #ffbd85; --star: #8d80bd; --window: #ffd98f;
+}
+.greeting-sky[data-scene="night"] {
+  --s1: #cfd5f0; --s2: #d8ddf3; --s3: #e2e6f7; --s4: #ebeefa;
+  --hill1: #bdc4e3; --hill2: #a7afd4; --ink: #222a52; --orb: #fff; --star: #7e88bd; --window: #ffd27a;
+}
+.dark .greeting-sky[data-scene="morning"] {
+  --s1: #232c4d; --s2: #36395c; --s3: #5b4a65; --s4: #8a6466;
+  --hill1: #2f3154; --hill2: #1d1f3a; --ink: #f6f3ff; --orb: #ffe6a8; --window: #ffd27a;
+}
+.dark .greeting-sky[data-scene="day"] {
+  --s1: #16365c; --s2: #1d446c; --s3: #27547c; --s4: #35668a;
+  --hill1: #2b5950; --hill2: #1b3f3b; --ink: #eef7ff; --orb: #ffd96b; --window: #ffd27a;
+}
+.dark .greeting-sky[data-scene="evening"] {
+  --s1: #2b2a63; --s2: #5a3f7d; --s3: #b4587a; --s4: #f09466;
+  --hill1: #3a2a56; --hill2: #1f1838; --ink: #fff6ef; --orb: #ffc58a; --star: #fff; --window: #ffd27a;
+}
+.dark .greeting-sky[data-scene="night"] {
+  --s1: #0b1030; --s2: #111840; --s3: #182152; --s4: #212c63;
+  --hill1: #0c1233; --hill2: #070b22; --ink: #f4f5ff; --orb: #eef0ff; --star: #fff; --window: #ffd27a;
+}

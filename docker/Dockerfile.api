@@ -1,0 +1,28 @@
+# Один образ для всех Python-сервисов Branzy: какой сервис запускать — решает command в docker-compose.yml.
+FROM python:3.10-slim
+
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ffmpeg libheif1 curl \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app/api
+
+COPY api/BaseFlaskApp/requirements.txt /tmp/requirements.base.txt
+COPY docker/requirements.txt /tmp/requirements.extra.txt
+# psycopg2 (сборка из исходников) заменён на psycopg2-binary из extra
+RUN grep -v '^psycopg2==' /tmp/requirements.base.txt > /tmp/requirements.nopg.txt \
+ && pip install -r /tmp/requirements.nopg.txt -r /tmp/requirements.extra.txt
+
+COPY api/ /app/api/
+COPY static_files/stickers /app/seed/static_files/stickers
+COPY static_files/thumb /app/seed/static_files/thumb
+COPY docker/api-entrypoint.sh /usr/local/bin/api-entrypoint.sh
+RUN chmod +x /usr/local/bin/api-entrypoint.sh \
+ && useradd --create-home --uid 10001 branzy \
+ && mkdir -p /data && chown -R branzy /data /app/api   # сервисы пишут *.log рядом с кодом
+
+USER branzy
+ENV BRANZY_DATA_ROOT=/data
+ENTRYPOINT ["api-entrypoint.sh"]
